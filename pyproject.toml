@@ -1,0 +1,99 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "physiopain"
+version = "0.1.0"
+description = "Analysis of the PhysioPain dataset: declared pain vs EEG and Empatica E4 signals."
+readme = "README.md"
+requires-python = ">=3.12"
+# Runtime dependencies are pinned to the exact versions the thesis results were computed with,
+# so that numerical results cannot drift with library upgrades. Keep in sync with requirements.txt.
+dependencies = [
+    "dash==4.4.1",
+    "ipython==9.13.0",
+    "matplotlib==3.10.9",
+    "mne==1.13.2",
+    "neurokit2==0.2.13",
+    "numpy==2.4.4",
+    "pandas==3.0.2",
+    "papermill==2.7.0",
+    "pingouin==0.7.0",
+    "plotly==6.9.0",
+    "PyYAML==6.0.3",
+    "scikit-learn==1.9.1",
+    "scikit-posthocs==0.17.1",
+    "scipy==1.18.1",
+    "seaborn==0.13.2",
+    "statsmodels==0.15.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy==2.4.1",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.3",
+    "types-PyYAML==6.0.12.20261113",
+]
+
+[tool.setuptools]
+packages = ["analysis", "audit", "signals", "survey", "thesis", "utilis"]
+
+# --------------------------------------------------------------------------- #
+# pytest
+# --------------------------------------------------------------------------- #
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = ["-ra", "--strict-markers", "-p", "no:dash", "-p", "no:anyio"]  # unused third-party plugins with deprecated hooks
+markers = [
+    "dataset: needs the PhysioPain dataset on disk (skipped when it is missing)",
+    "slow: takes more than a few seconds (deselect with -m 'not slow')",
+]
+
+# --------------------------------------------------------------------------- #
+# ruff
+# --------------------------------------------------------------------------- #
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["notebooks", "docs"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "C4", "SIM", "RUF", "PTH", "N", "BLE", "PIE", "RET", "ISC", "S101"]
+ignore = [
+    "C408",     # dict(...) calls are the idiom for plotly layout arguments
+    "RUF001",   # rho, minus sign, arrows etc. in strings are intentional
+    "RUF002",
+    "RUF003",
+    "B905",     # zip(strict=...) would turn silent truncation into errors: deliberately not changed
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # plain assert is how pytest tests are written
+
+[tool.ruff.lint.pep8-naming]
+ignore-names = ["F"]  # the shared Findings collector is called F throughout the audit (public signatures)
+
+[tool.ruff.lint.isort]
+known-first-party = ["analysis", "audit", "signals", "survey", "thesis", "utilis"]
+
+# --------------------------------------------------------------------------- #
+# mypy
+# --------------------------------------------------------------------------- #
+[tool.mypy]
+python_version = "3.12"
+files = ["analysis", "audit", "signals", "survey", "thesis", "utilis", "scripts"]
+explicit_package_bases = true
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["pandas.*", "nbformat.*", "nbclient.*", "neurokit2.*", "pingouin.*", "scikit_posthocs.*", "statsmodels.*", "sklearn.*", "plotly.*", "scipy.*"]
+ignore_missing_imports = true

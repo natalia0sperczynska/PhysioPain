@@ -1,0 +1,19 @@
+# Runtime dependencies, pinned to the exact versions the results were computed with.
+# Keep in sync with [project].dependencies in pyproject.toml. Dev tools: requirements-dev.txt.
+# Exact reproducible environment (incl. a known neurokit2/pandas pin conflict): requirements-lock.txt.
+dash==4.4.1
+ipython==9.13.0
+matplotlib==3.10.9
+mne==1.13.2
+neurokit2==0.2.13
+numpy==2.4.4
+pandas==3.0.2
+papermill==2.7.0
+pingouin==0.7.0
+plotly==6.9.0
+PyYAML==6.0.3
+scikit-learn==1.9.1
+scikit-posthocs==0.17.1
+scipy==1.18.1
+seaborn==0.13.2
+statsmodels==0.15.0

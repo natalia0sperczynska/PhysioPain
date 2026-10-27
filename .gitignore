@@ -151,6 +151,7 @@ activemq-data/
 .env
 .envrc
 .venv
+.idea/
 env/
 venv/
 ENV/
@@ -216,3 +217,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Dataset
+PhysioPainDataset/
+
+# Generated Sphinx output and temporary golden-master files
+docs/sphinx/_build/
+tests/golden/*.tmp

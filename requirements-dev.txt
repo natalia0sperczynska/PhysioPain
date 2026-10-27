@@ -1,0 +1,7 @@
+# Development tools (tests, lint, type check). Keep in sync with [project.optional-dependencies].dev.
+-r requirements.txt
+mypy==2.4.1
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.3
+types-PyYAML==6.0.12.20261113
