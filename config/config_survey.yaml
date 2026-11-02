@@ -1,0 +1,128 @@
+# Parameters of the pain-questionnaire survey (McGill-style, Melzack 1975).
+
+# --- Column names in the survey file -----------------------------------------
+columns:
+  id: "id"
+  age: "Age"
+  sex: "Gender (Biological)"
+  pain_type: "What is your pain type?"
+  group_template: "Group {i}"      # word-group columns: Group 1 ... Group N
+  n_word_groups: 20
+
+# --- Present Pain Intensity (PPI) ----------------------------------------------
+# The survey has 5 Likert items instead of Melzack's single PPI question.
+#   short name: column in the survey file
+ppi_items:
+  severe:       "Rate the severity of your pain (Likert scale) [How severe is your pain now?]"
+  bothersome:   "Rate the severity of your pain (Likert scale) [How bothersome is your pain right now?]"
+  interference: "Rate the severity of your pain (Likert scale) [How much does your pain currently affect your daily activities?]"
+  unbearable:   "Rate the severity of your pain (Likert scale) [How unbearable is your pain right now?]"
+  widespread:   "Rate the severity of your pain (Likert scale) [How widespread is your pain now?]"
+
+# Which item plays the role of Melzack's single-item PPI  -> column PPI_Score.
+# (PPI_Composite = mean of ALL items above, computed in addition.)
+ppi_primary: "severe"
+
+# Likert text -> number. Paper uses 1-5; only the ordering matters for rank correlations.
+ppi_levels:
+  "Not severe at all": 0
+  "Mild": 1
+  "Moderate": 2
+  "Severe": 3
+  "Very severe": 4
+
+# --- Cleaning and statistics ----------------------------------------------------
+cleaning:
+  age_max: 35            # respondents older than this are removed (NaN age is kept)
+
+stats:
+  min_n: 5               # min. group size for group-level correlations / tests
+  corr_method: "spearman"  # "spearman" (ordinal PPI, small n) or "pearson" (as in the paper)
+
+# Pain-type labels / order are NOT configured here: they come from PainType in utilis/definitions.py
+# (NO_PAIN, PAIN_ORDER, ALL_ORDER).
+
+# --- Mapping: survey word-group -> category and McGill subclass -----------------
+# The 20 groups in this survey are in a different order than in the original McGill
+# questionnaire; mapping recovered by matching the words (Melzack 1975, Fig. 2):
+# McGill subclasses 1-10 = sensory, 11-15 = affective, 16 = evaluative, 17-20 = miscellaneous.
+category_order: ["Sensory", "Affective", "Evaluative", "Misc"]
+
+group_info:
+  1:  {category: "Sensory",    mcgill: 1,  label: "temporal (throbbing, beating)"}
+  2:  {category: "Misc",       mcgill: 17, label: "spreading, penetrating"}
+  3:  {category: "Sensory",    mcgill: 6,  label: "traction (tugging, wrenching)"}
+  4:  {category: "Misc",       mcgill: 18, label: "tight, numb, squeezing"}
+  5:  {category: "Affective",  mcgill: 13, label: "fear (frightening, terrifying)"}
+  6:  {category: "Sensory",    mcgill: 3,  label: "punctate (stabbed, piercing)"}
+  7:  {category: "Sensory",    mcgill: 10, label: "tender, tense, grinding"}
+  8:  {category: "Affective",  mcgill: 15, label: "miserable, blinding"}
+  9:  {category: "Affective",  mcgill: 14, label: "punishing, cruel"}
+  10: {category: "Sensory",    mcgill: 4,  label: "sharp, splitting"}
+  11: {category: "Sensory",    mcgill: 5,  label: "pressure (pinching, crushing)"}
+  12: {category: "Sensory",    mcgill: 7,  label: "thermal (burning, scalding)"}
+  13: {category: "Affective",  mcgill: 11, label: "tiring, draining"}
+  14: {category: "Misc",       mcgill: 20, label: "nagging, nauseating, torturing"}
+  15: {category: "Misc",       mcgill: 19, label: "cold (chilling, freezing)"}
+  16: {category: "Sensory",    mcgill: 9,  label: "dull, aching, heavy"}
+  17: {category: "Sensory",    mcgill: 8,  label: "tingling, itchy, stinging"}
+  18: {category: "Affective",  mcgill: 12, label: "sickening, suffocating"}
+  19: {category: "Evaluative", mcgill: 16, label: "annoying ... unbearable"}
+  20: {category: "Sensory",    mcgill: 2,  label: "sudden, shooting"}
+# --- Covariates / potential confounders (step 4) --------------------------------
+# Each survey covariate: the question (column) and the code of every answer. Answers not
+# listed become missing and are reported by the notebook, so new wording is never coded silently.
+# Column names are matched after collapsing whitespace (some questions contain line breaks).
+covariates:
+  # E4 header time is UTC; the sessions took place in Istanbul (TRT = UTC+3 all year since 2016).
+  session_utc_offset_h: 3
+  # EEG files have no clock time: participants without an E4 recording get the median session hour
+  # (flagged as session_hour_imputed), so that their EEG is not lost from the adjusted analyses.
+  impute_session_hour: true
+
+  # Sets fixed BEFORE looking at pain-feature associations (see docs/COVARIATES.md).
+  primary: [stress, female, sleep_before_h, smoked_before, session_hour]
+  watch_only: [acc_motion_pct]           # added to the primary set for E4 features
+  secondary: [water_before, exercise, medication, negative_mood, sleep_problems, smoker]
+  descriptive: [age, alcohol_before, worked_during_test]
+
+  survey:
+    stress:
+      column: "What do you think about your stress level in your daily life?"
+      codes: {"Low": 0, "Medium": 1, "High": 2}
+    female:
+      column: "Gender (Biological)"
+      codes: {"Male": 0, "Female": 1}
+    sleep_before_h:                      # middle of the answer interval, in hours
+      column: "How many hours did you sleep before this test?"
+      codes: {"Did not sleep at all": 0, "3-4 hours": 3.5, "5-6 hours": 5.5, "7-8 hours": 7.5, "9 hours or more": 9.5}
+    smoked_before:
+      column: "Have you smoked before this test?"
+      codes: {"No": 0, "Yes": 1}
+    water_before:                        # ordinal 0-4
+      column: "How much water did you drink before this test?"
+      codes: {"Did not drink at all": 0, "A few sips": 1, "About a glass": 2, "A few glasses": 3, "One liter or more": 4}
+    exercise:                            # ordinal 0-3
+      column: "How would you rate yourself based on your exercise frequency?"
+      codes: {"I do not exercise at all.": 0, "I never exercise regularly.": 0, "I exercise sometimes.": 1,
+              "I exercise most of the time.": 2, "I always exercise.": 3}
+    medication:
+      column: "Are there any medications or supplements you currently use regularly?"
+      codes: {"No": 0, "Yes": 1}
+    negative_mood:                       # "How have you been feeling lately?" -> negative (1) / not negative (0)
+      column: "How have you been feeling in general lately?"
+      codes: {"Stressed": 1, "Tired": 1, "Anxious": 1, "Tense": 1, "Sad": 1, "Hopeless": 1, "Angry": 1,
+              "Perplexed": 1, "Happy": 0, "Relaxed": 0, "Confident": 0, "Euphoric": 0, "Peaceful": 0,
+              "Cheerful": 0, "Indifferent": 0}
+    sleep_problems:
+      column: "Have you had any problems falling asleep or staying asleep? (Yes No)"
+      codes: {"No": 0, "Yes": 1}
+    smoker:                              # any smoking at all
+      column: "Do you smoke?"
+      codes: {"Never": 0, "Sometimes": 1, "Yes": 1, "Most of the time": 1}
+    alcohol_before:
+      column: "Have you consumed alcohol before this test?"
+      codes: {"No": 0, "Yes": 1}
+    worked_during_test:
+      column: "Did you do any work during the test? Signal data if received"
+      codes: {"No": 0, "Yes": 1}

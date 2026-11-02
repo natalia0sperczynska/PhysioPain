@@ -1,0 +1,79 @@
+# Step 5 - statistical analysis of pain vs physiological features (one row per participant).
+# Everything here is fixed BEFORE the first pain-feature test (see docs/ANALYSIS.md).
+
+seed: 2026               # random generator (bootstrap, permutations) -> reproducible results
+n_boot: 5000             # bootstrap resamples for the 95 % confidence intervals
+n_perm: 2000             # permutations for the multivariate (CCA) test
+fdr_q: 0.05              # Benjamini-Hochberg false discovery rate, applied within each family
+min_group_n: 5           # minimum participants per group for a group comparison
+
+# Confirmatory family: 6 features x 2 pain variables = 12 tests.
+# Expected direction with MORE pain (+1 higher, -1 lower); tests are two-sided (chronic pain may blunt
+# autonomic reactivity), the direction is checked afterwards.
+confirmatory:
+  pain_variables: [pain_group, PPI_Score]
+  hypotheses:
+    hr_mean: 1
+    hrv_rmssd: -1
+    eda_scl: 1
+    eda_scr_per_min: 1
+    bvp_amplitude: -1
+    eeg_rel_alpha: -1
+
+# Exploratory family: every other feature x pain-variable pair (including the confirmatory features
+# against the secondary pain variables).
+exploratory:
+  pain_variables: [pain_group, PPI_Score, PPI_Composite, PRI_Total]
+  exclude_features:
+    - acc_motion_pct     # covariate, not a pain marker
+    - eeg_theta_beta     # redundant with relative theta and beta (step 3, B5: |rho| >= 0.85)
+
+# Covariate set (config_survey.yaml -> covariates) used to adjust each modality.
+covariates:
+  eeg: primary
+  watch: primary_watch
+
+# Sensitivity analyses of the confirmatory family (step 4 decisions).
+sensitivity:
+  pain_now: true                  # binary analysis with pain = current pain (PPI_Score >= 1)
+  women_only: true                # the menstrual group is all female -> repeat in women, without `female`
+  extra_covariates:               # features adjusted additionally for a covariate
+    water_before: [eda_scl, eda_scr_per_min]
+
+# Ordinal regression (proportional odds): outcome ~ feature (per SD) + covariates.
+ordinal:
+  outcome: PPI_Score
+  min_category_n: 5               # sparse answer levels are merged with their neighbour
+
+# Canonical correlation between the physiological and the pain block (rank-transformed).
+multivariate:
+  physiology: [hr_mean, hrv_rmssd, eda_scl, eda_scr_per_min, bvp_amplitude, eeg_rel_alpha]
+  pain: [PPI_Score, PPI_Composite, PRI_Total, NWC]
+
+# Moderation: does the feature-intensity association differ between pain types? (pain groups only)
+moderation:
+  outcome: PPI_Score
+
+# Candidate features and why they were (not) chosen as confirmatory (used for the thesis
+# figure/table of the feature selection). Decided from the literature before any pain association
+# was computed; `mechanism` groups features that reflect the same physiology.
+feature_catalogue:
+  hr_mean:           {signal: BVP, mechanism: heart rate (sympathetic arousal), reason: "most replicated autonomic pain marker"}
+  hrv_rmssd:         {signal: BVP, mechanism: vagal (parasympathetic) activity, reason: "HRV measure valid in short windows"}
+  hrv_sdnn:          {signal: BVP, mechanism: vagal (parasympathetic) activity, reason: "same mechanism as RMSSD; needs >= 5 min windows"}
+  bvp_amplitude:     {signal: BVP, mechanism: peripheral vasoconstriction, reason: "basis of clinical nociception indices (e.g. SPI)"}
+  eda_scl:           {signal: EDA, mechanism: tonic sweating (sympathetic), reason: "tonic sympathetic level"}
+  eda_scr_per_min:   {signal: EDA, mechanism: phasic sweating (sympathetic), reason: "phasic responses, frequent pain marker"}
+  eda_scr_amplitude: {signal: EDA, mechanism: phasic sweating (sympathetic), reason: "same mechanism as SCR rate; unstable with few responses"}
+  temp_mean:         {signal: TEMP, mechanism: skin blood flow / thermoregulation, reason: "slow, driven by room temperature; weak pain literature"}
+  temp_slope:        {signal: TEMP, mechanism: skin blood flow / thermoregulation, reason: "same as temp_mean"}
+  eeg_rel_alpha:     {signal: EEG, mechanism: cortical activity, reason: "alpha suppression is the most consistent EEG pain finding"}
+  eeg_rel_theta:     {signal: EEG, mechanism: cortical activity, reason: "less consistent findings than alpha"}
+  eeg_rel_beta:      {signal: EEG, mechanism: cortical activity, reason: "less consistent; muscle artefacts on a frontal electrode"}
+  eeg_rel_gamma:     {signal: EEG, mechanism: cortical activity, reason: "dominated by muscle artefacts on a frontal electrode"}
+  eeg_rel_delta:     {signal: EEG, mechanism: cortical activity, reason: "dominated by eye blinks and movement"}
+  eeg_alpha_beta:    {signal: EEG, mechanism: cortical activity, reason: "ratio of bands already covered"}
+  eeg_theta_beta:    {signal: EEG, mechanism: cortical activity, reason: "ratio of bands already covered"}
+  eeg_attention:     {signal: EEG, mechanism: proprietary eSense index, reason: "undocumented NeuroSky algorithm"}
+  eeg_meditation:    {signal: EEG, mechanism: proprietary eSense index, reason: "undocumented NeuroSky algorithm"}
+  acc_motion_pct:    {signal: ACC, mechanism: movement, reason: "covariate, not a pain marker"}

@@ -1,0 +1,111 @@
+# Signal analysis configuration for PhysioPain (Empatica E4 watch + EEG).
+#
+# This file documents all watch signal properties and default loader parameters.
+# These values are consumed by utilis.dataset_loader via load_signals_config().
+
+# ---------------------------------------------------------------------------
+# Empatica E4 raw watch signals (archived per-subject in .zip files)
+# ---------------------------------------------------------------------------
+watch_signals:
+  ACC:
+    file: ACC.csv
+    columns: [x, y, z]
+    native_hz: 32
+    unit: "1/64 g (range ±2 g, i.e. -128..127)"
+    aliases: [accelerometer]
+
+  BVP:
+    file: BVP.csv
+    columns: [bvp]
+    native_hz: 64
+    unit: "arbitrary units (photoplethysmography)"
+    aliases: []
+
+  EDA:
+    file: EDA.csv
+    columns: [eda]
+    native_hz: 4
+    unit: "microsiemens (µS)"
+    aliases: [gsr]
+
+  TEMP:
+    file: TEMP.csv
+    columns: [temperature]
+    native_hz: 4
+    unit: "degrees Celsius (°C)"
+    aliases: [temperature]
+
+# ---------------------------------------------------------------------------
+# EEG signal bands and markers (Neurosky MindSet / MindBand)
+# ---------------------------------------------------------------------------
+eeg_bands: [Delta, Theta, Alpha1, Alpha2, Beta1, Beta2, Gamma1, Gamma2]
+eeg_markers: [Attention, Meditation]
+
+eeg_raw_hz: 1
+
+# ---------------------------------------------------------------------------
+# Plotting defaults
+# ---------------------------------------------------------------------------
+plot:
+  figsize_width: 14
+  figsize_height_per_panel: 2.2
+  linewidth: 0.7
+  dpi: 150
+
+# ---------------------------------------------------------------------------
+# Step 1 (data audit): quality thresholds. Fix them BEFORE any pain analysis.
+# Rationale for every value: docs/METHODOLOGY.md
+# ---------------------------------------------------------------------------
+quality:
+  acc_counts_per_g: 64        # E4 stores ACC in units of 1/64 g
+  motion_std_g: 0.05          # 1-s window with SD of |acc| above this = movement
+  eda_floor_us: 0.01          # EDA below this = electrodes lost skin contact
+  temp_range_c: [20, 45]      # skin temperature outside this range = watch off the wrist
+  esense_stale_s: 5           # same Attention/Meditation pair repeated this long = not updated (poor contact)
+  min_clean_min: 5            # less usable signal than this -> modality excluded
+  min_duration_min: 15        # shorter recording -> SHORT_RECORDING warning
+  max_duration_diff_min: 3    # EEG vs watch length difference for one participant -> warning
+  max_time_jitter_s: 1        # EEG time going back by less than this = clock jitter (INFO), more = ERROR
+
+checks:
+  frozen_run_s: 60            # run of identical values in a column (stuck sensor)
+  duplicate_rows_pct: 1       # EEG: share of fully repeated band rows -> warning
+  copy_window: 30             # window length (samples) for shared-segment search
+  copy_min_shared: 10         # min. number of shared windows to consider a match at all
+  copy_min_coverage: 0.10     # shared windows below this share of the recording are ignored (chance matches)
+  copy_error_coverage: 0.50   # shared windows at or above this share -> ERROR; between the two -> WARN
+  near_copy_r: 0.999          # r of sample-to-sample differences = (almost) identical waveform
+
+# ---------------------------------------------------------------------------
+# Exclusion rules (audit/exclusions.py). See docs/METHODOLOGY.md.
+# ---------------------------------------------------------------------------
+exclusions:
+  eeg_max_missing_pct: 20     # EEG with more missing seconds than this -> excluded from EEG analyses
+  # Manual decisions after reviewing findings: subject -> reason (excluded from ALL analyses).
+  # Example:
+  #   manual:
+  #     S059: "survey says Abdominal pain, file is in Menstrual pain folder"
+  manual: {}
+
+# ---------------------------------------------------------------------------
+# Step 3: preprocessing and feature extraction (signals/feature_extraction.py)
+# Rationale for every value: docs/FEATURES.md
+# ---------------------------------------------------------------------------
+features:
+  trim_start_s: 120           # skipped at the start of every recording (sensor settling, EDA/TEMP drift)
+  window_s: 60                # length of the non-overlapping analysis windows
+  max_bad_frac: 0.2           # window usable if <= 20 % of its seconds have movement / lost EDA contact
+  min_windows: 3              # fewer usable windows -> the subject's feature is missing (NaN)
+  eeg_min_valid_frac: 0.8     # EEG window usable if >= 80 % of its seconds have valid eSense
+  hr:                         # inter-beat interval (IBI) validation, per window
+    ibi_min: 0.4              # [s] = 150 bpm
+    ibi_max: 1.5              # [s] = 40 bpm
+    rel_tol: 0.3              # IBI within +-30 % of the window median IBI
+    min_coverage: 0.7         # valid IBIs must cover >= 70 % of the window
+    succ_tol: 0.2             # HRV only: IBI differing > 20 % from the previous IBI is dropped (Kleiger 1987)
+  bvp_edge_s: 3               # peaks closer than this to the recording ends are dropped (filter transient)
+  eda_sigma_s: 1.0            # Gaussian low-pass of EDA (sigma, seconds)
+  eda_scr_min_amplitude: 0.01 # [uS] smaller phasic peaks are not counted as SCRs (Boucsein et al. 2012)
+  temp_range_c: [25, 40]      # valid wrist skin temperature for features
+  temp_sigma_s: 2.0           # Gaussian smoothing of temperature (sigma, seconds)
+  temp_max_jump_per_s: 0.5    # faster changes = contact loss -> removed
