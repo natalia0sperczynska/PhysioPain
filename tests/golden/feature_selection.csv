@@ -1,0 +1,20 @@
+feature,signal,mechanism,n,closest feature,rho,redundant,chosen,reason
+hr_mean,BVP,heart rate (sympathetic arousal),66,hrv_sdnn,-0.79,True,True,most replicated autonomic pain marker
+hrv_rmssd,BVP,vagal (parasympathetic) activity,66,hrv_sdnn,0.82,True,True,HRV measure valid in short windows
+hrv_sdnn,BVP,vagal (parasympathetic) activity,66,hrv_rmssd,0.82,True,False,same mechanism as RMSSD; needs >= 5 min windows
+bvp_amplitude,BVP,peripheral vasoconstriction,66,acc_motion_pct,0.39,False,True,basis of clinical nociception indices (e.g. SPI)
+eda_scl,EDA,tonic sweating (sympathetic),81,eda_scr_per_min,0.84,True,True,tonic sympathetic level
+eda_scr_per_min,EDA,phasic sweating (sympathetic),81,eda_scl,0.84,True,True,"phasic responses, frequent pain marker"
+eda_scr_amplitude,EDA,phasic sweating (sympathetic),66,eda_scl,0.74,True,False,same mechanism as SCR rate; unstable with few responses
+temp_mean,TEMP,skin blood flow / thermoregulation,81,bvp_amplitude,0.34,False,False,"slow, driven by room temperature; weak pain literature"
+temp_slope,TEMP,skin blood flow / thermoregulation,81,eeg_theta_beta,-0.36,False,False,same as temp_mean
+eeg_rel_alpha,EEG,cortical activity,74,eeg_alpha_beta,0.62,False,True,alpha suppression is the most consistent EEG pain finding
+eeg_rel_theta,EEG,cortical activity,74,eeg_theta_beta,0.85,True,False,less consistent findings than alpha
+eeg_rel_beta,EEG,cortical activity,74,eeg_theta_beta,-0.92,True,False,less consistent; muscle artefacts on a frontal electrode
+eeg_rel_gamma,EEG,cortical activity,74,eeg_alpha_beta,-0.75,True,False,dominated by muscle artefacts on a frontal electrode
+eeg_rel_delta,EEG,cortical activity,74,eeg_rel_theta,0.85,True,False,dominated by eye blinks and movement
+eeg_alpha_beta,EEG,cortical activity,74,eeg_rel_gamma,-0.75,True,False,ratio of bands already covered
+eeg_theta_beta,EEG,cortical activity,74,eeg_rel_beta,-0.92,True,False,ratio of bands already covered
+eeg_attention,EEG,proprietary eSense index,74,eeg_rel_beta,0.45,False,False,undocumented NeuroSky algorithm
+eeg_meditation,EEG,proprietary eSense index,74,temp_mean,0.19,False,False,undocumented NeuroSky algorithm
+acc_motion_pct,ACC,movement,81,bvp_amplitude,0.39,False,False,"covariate, not a pain marker"

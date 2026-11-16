@@ -1,0 +1,13 @@
+Stage,Participants,subtotal
+IDs in the survey and/or recording folders,99,True
+"survey only, no physiological recording",-7,False
+With at least one recording,92,True
+"identical recordings (S005, S006)",-2,False
+age above 35 years,-4,False
+Eligible (at least one modality),86,True
+EEG: no EEG file,-9,False
+EEG: > 20% missing seconds,-3,False
+EEG analyses,74,True
+E4: no watch file,-5,False
+E4 analyses,81,True
+Both modalities,69,True
