@@ -1,0 +1,3 @@
+/* wider tables, formulas not cut on phones */
+.bd-article table, article table { width: 100%; }
+div.math { overflow-x: auto; }
