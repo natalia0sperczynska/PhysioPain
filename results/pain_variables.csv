@@ -1,0 +1,87 @@
+﻿subject_id,pain_type,pain_group,pain_now,type_headache,type_back,type_menstrual,type_no_pain,PPI_Score,PPI_Composite,PPI_Product,PPI_severe,PPI_bothersome,PPI_interference,PPI_unbearable,PPI_widespread,NWC,PRI_Sensory,PRI_Affective,PRI_Evaluative,PRI_Misc,PRI_Total,pain_type_survey,sex,age,exclude_eeg,exclude_watch
+S004,Headache,1,1,1,0,0,0,2,1.4,72,2,2,1,1,1,10,15,1,1,5,22,Headache,Male,23.0,False,False
+S008,Headache,1,1,1,0,0,0,2,2.0,216,2,2,1,2,3,9,16,1,0,8,25,Headache,Male,24.0,False,False
+S009,Headache,1,0,1,0,0,0,0,0.4,3,0,0,0,0,2,10,15,1,1,5,22,Headache,Male,23.0,False,False
+S010,Headache,1,1,1,0,0,0,3,2.4,240,3,3,0,4,2,14,28,1,4,9,42,Headache,Female,23.0,False,False
+S011,Headache,1,1,1,0,0,0,1,0.6,8,1,0,1,0,1,14,21,3,1,4,29,Headache,Male,25.0,False,False
+S012,No pain,0,0,0,0,0,1,0,0.0,1,0,0,0,0,0,0,0,0,0,0,0,No pain,Female,21.0,False,False
+S014,Headache,1,1,1,0,0,0,2,0.8,12,2,1,1,0,0,9,18,0,0,2,20,Headache,Male,23.0,False,True
+S015,No pain,0,0,0,0,0,1,0,0.0,1,0,0,0,0,0,0,0,0,0,0,0,No pain,Male,21.0,False,False
+S016,Menstrual pain,1,1,0,0,1,0,2,2.2,270,2,2,1,2,4,17,17,5,1,8,31,Menstrual pain,Female,20.0,False,False
+S017,Back/neck/waist pain,1,1,0,1,0,0,1,1.0,32,1,1,1,1,1,10,17,2,1,2,22,Back/neck/waist pain,Female,21.0,False,False
+S018,Back/neck/waist pain,1,1,0,1,0,0,1,0.6,8,1,1,0,0,1,11,18,3,1,6,28,Back/neck/waist pain,Male,21.0,False,False
+S019,Headache,1,1,1,0,0,0,2,1.2,36,2,2,1,1,0,11,15,3,1,6,25,Headache,Female,25.0,False,False
+S020,Headache,1,1,1,0,0,0,1,0.8,12,1,2,1,0,0,12,20,1,1,2,24,Headache,Female,23.0,False,False
+S021,Headache,1,1,1,0,0,0,2,1.4,72,2,1,1,1,2,12,20,1,1,6,28,Headache,Female,20.0,False,False
+S022,Back/neck/waist pain,1,1,0,1,0,0,1,2.2,240,1,1,4,2,3,12,23,2,4,4,33,Back/neck/waist pain,Female,21.0,False,False
+S023,Menstrual pain,1,1,0,0,1,0,2,2.6,576,2,3,3,2,3,20,34,6,2,17,59,Menstrual pain,Female,22.0,False,False
+S024,Headache,1,1,1,0,0,0,1,0.2,2,1,0,0,0,0,3,2,0,1,0,3,Headache,Female,23.0,False,False
+S025,Menstrual pain,1,1,0,0,1,0,3,2.8,768,3,3,2,3,3,15,30,2,4,13,49,Menstrual pain,Female,21.0,False,False
+S026,Back/neck/waist pain,1,1,0,1,0,0,2,2.6,540,2,2,2,3,4,20,37,7,5,12,61,Back/neck/waist pain,Male,19.0,False,False
+S027,Headache,1,1,1,0,0,0,2,2.0,243,2,2,2,2,2,14,24,2,0,4,30,Headache,Male,22.0,False,True
+S028,Headache,1,1,1,0,0,0,3,2.2,288,3,2,2,1,3,17,29,4,4,8,45,Headache,Female,22.0,False,False
+S029,Headache,1,1,1,0,0,0,3,3.0,960,3,3,4,2,3,19,21,7,4,9,41,Headache,Female,22.0,False,False
+S030,Back/neck/waist pain,1,1,0,1,0,0,1,0.4,4,1,0,0,0,1,9,6,1,0,6,13,Back/neck/waist pain,Male,23.0,True,False
+S031,No pain,0,0,0,0,0,1,0,0.0,1,0,0,0,0,0,0,0,0,0,0,0,No pain,Male,22.0,False,False
+S032,Back/neck/waist pain,1,1,0,1,0,0,1,1.0,32,1,1,1,1,1,16,27,5,1,3,36,Back/neck/waist pain,Male,25.0,False,True
+S033,Back/neck/waist pain,1,1,0,1,0,0,2,2.6,576,2,3,2,3,3,10,12,4,4,8,28,Back/neck/waist pain,Female,19.0,False,False
+S034,Headache,1,1,1,0,0,0,3,2.6,576,3,3,2,2,3,11,22,1,4,8,35,Headache,Male,24.0,False,False
+S035,Headache,1,1,1,0,0,0,2,1.4,54,2,2,1,0,2,13,23,3,1,5,32,Headache,Male,23.0,False,False
+S036,Headache,1,1,1,0,0,0,2,0.6,6,2,0,0,0,1,11,29,0,3,4,36,Headache,Female,24.0,False,False
+S037,Headache,1,1,1,0,0,0,3,2.6,576,3,3,2,3,2,14,24,2,2,9,37,Headache,Female,24.0,False,False
+S038,No pain,0,0,0,0,0,1,0,0.0,1,0,0,0,0,0,0,0,0,0,0,0,No pain,Male,21.0,False,False
+S039,No pain,0,0,0,0,0,1,0,0.0,1,0,0,0,0,0,0,0,0,0,0,0,No pain,Female,23.0,True,False
+S040,No pain,0,0,0,0,0,1,0,0.0,1,0,0,0,0,0,0,0,0,0,0,0,No pain,Female,20.0,True,False
+S041,Back/neck/waist pain,1,1,0,1,0,0,2,1.4,72,2,1,2,1,1,15,28,3,2,10,43,Back/neck/waist pain,Female,20.0,True,False
+S042,Back/neck/waist pain,1,1,0,1,0,0,2,1.0,24,2,1,0,1,1,9,19,0,0,5,24,Back/neck/waist pain,Female,21.0,False,False
+S043,Back/neck/waist pain,1,1,0,1,0,0,3,2.0,216,3,2,2,1,2,12,16,4,2,4,26,Back/neck/waist pain,Female,23.0,True,False
+S044,Headache,1,1,1,0,0,0,1,0.8,16,1,1,0,1,1,8,17,0,0,5,22,Headache,Male,24.0,False,False
+S045,Back/neck/waist pain,1,1,0,1,0,0,2,1.8,144,2,1,1,2,3,9,17,2,1,4,24,Back/neck/waist pain,Male,23.0,False,False
+S046,No pain,0,0,0,0,0,1,0,0.0,1,0,0,0,0,0,0,0,0,0,0,0,No pain,Male,24.0,False,False
+S047,No pain,0,0,0,0,0,1,0,0.0,1,0,0,0,0,0,0,0,0,0,0,0,No pain,Male,21.0,False,False
+S048,Headache,1,1,1,0,0,0,1,0.6,8,1,1,0,0,1,7,5,1,1,5,12,Headache,Male,21.0,False,False
+S049,No pain,0,0,0,0,0,1,0,0.0,1,0,0,0,0,0,0,0,0,0,0,0,No pain,Male,23.0,False,False
+S052,Back/neck/waist pain,1,1,0,1,0,0,3,3.0,960,3,3,3,2,4,13,18,2,2,6,28,Back/neck/waist pain,Female,19.0,False,False
+S053,Back/neck/waist pain,1,1,0,1,0,0,4,3.4,1600,4,3,3,3,4,14,25,4,1,8,38,Back/neck/waist pain,Female,20.0,False,False
+S054,No pain,0,0,0,0,0,1,0,0.0,1,0,0,0,0,0,0,0,0,0,0,0,No pain,Female,20.0,True,False
+S055,No pain,0,0,0,0,0,1,0,0.0,1,0,0,0,0,0,0,0,0,0,0,0,No pain,Male,20.0,False,False
+S056,Headache,1,1,1,0,0,0,1,1.6,80,1,1,4,1,1,13,26,6,5,5,42,Headache,Female,21.0,False,False
+S057,Menstrual pain,1,1,0,0,1,0,3,2.6,576,3,3,2,2,3,7,12,1,1,1,15,Menstrual pain,Female,22.0,False,False
+S058,Back/neck/waist pain,1,1,0,1,0,0,1,0.8,12,1,1,0,0,2,10,16,0,1,2,19,Back/neck/waist pain,Female,24.0,False,False
+S059,Menstrual pain,1,1,0,0,1,0,3,2.8,720,3,2,4,3,2,15,14,9,4,7,34,Abdominal pain,Female,27.0,False,False
+S060,Back/neck/waist pain,1,1,0,1,0,0,3,2.8,768,3,3,2,3,3,16,29,5,4,10,48,Back/neck/waist pain,Male,23.0,False,False
+S061,Back/neck/waist pain,1,1,0,1,0,0,2,1.6,108,2,2,1,2,1,15,23,6,1,6,36,Back/neck/waist pain,Female,22.0,True,False
+S063,Back/neck/waist pain,1,1,0,1,0,0,1,1.6,96,1,2,3,1,1,18,24,4,1,9,38,Back/neck/waist pain,Male,27.0,False,False
+S064,Headache,1,1,1,0,0,0,2,2.2,288,2,3,1,2,3,8,14,1,4,5,24,Headache,Male,23.0,False,False
+S065,Back/neck/waist pain,1,1,0,1,0,0,1,0.8,16,1,1,1,0,1,7,9,1,1,4,15,Back/neck/waist pain,Female,25.0,True,False
+S066,Headache,1,1,1,0,0,0,3,2.0,192,3,2,1,1,3,14,17,3,4,12,36,Headache,Male,20.0,False,False
+S067,Headache,1,1,1,0,0,0,1,0.8,16,1,1,0,1,1,7,8,1,1,2,12,Headache,Male,24.0,False,False
+S068,Headache,1,1,1,0,0,0,1,1.6,108,1,2,2,1,2,12,19,2,4,3,28,Headache,Male,25.0,False,False
+S069,Back/neck/waist pain,1,1,0,1,0,0,1,0.2,2,1,0,0,0,0,4,5,1,2,2,10,Back/neck/waist pain,Male,21.0,False,False
+S070,Headache,1,1,1,0,0,0,1,0.4,4,1,0,0,0,1,8,12,2,0,6,20,Headache,Female,19.0,False,False
+S071,Menstrual pain,1,1,0,0,1,0,2,1.0,24,2,1,1,1,0,14,27,1,1,8,37,Abdominal pain,Female,20.0,False,False
+S072,Back/neck/waist pain,1,1,0,1,0,0,1,1.4,72,1,1,2,1,2,12,25,1,0,7,33,Back/neck/waist pain,Female,20.0,True,False
+S073,Back/neck/waist pain,1,1,0,1,0,0,2,2.0,216,2,1,3,2,2,9,8,1,5,3,17,Back/neck/waist pain,Male,23.0,True,False
+S074,Headache,1,1,1,0,0,0,2,2.2,288,2,3,2,1,3,15,16,4,1,5,26,Headache,Female,22.0,False,False
+S075,Menstrual pain,1,1,0,0,1,0,4,2.6,540,4,2,2,3,2,19,30,7,5,10,52,Menstrual pain,Female,22.0,False,False
+S076,Back/neck/waist pain,1,1,0,1,0,0,1,1.6,96,1,1,2,1,3,17,25,5,1,9,40,Back/neck/waist pain,Male,18.0,True,False
+S077,Back/neck/waist pain,1,1,0,1,0,0,4,3.2,1000,4,4,3,4,1,15,24,6,1,6,37,Back/neck/waist pain,Female,20.0,False,False
+S078,Menstrual pain,1,1,0,0,1,0,4,3.4,1600,4,3,3,3,4,16,35,1,1,9,46,Menstrual pain,Female,20.0,False,False
+S079,Headache,1,1,1,0,0,0,1,0.4,4,1,1,0,0,0,6,10,1,1,4,16,Headache,Male,24.0,False,False
+S081,Menstrual pain,1,1,0,0,1,0,4,4.0,3125,4,4,4,4,4,15,24,3,5,13,45,Menstrual pain,Female,20.0,True,False
+S084,No pain,0,0,0,0,0,1,0,0.0,1,0,0,0,0,0,0,0,0,0,0,0,No pain,Female,22.0,False,False
+S085,No pain,0,0,0,0,0,1,0,0.0,1,0,0,0,0,0,0,0,0,0,0,0,No pain,Female,25.0,False,False
+S086,Back/neck/waist pain,1,1,0,1,0,0,1,1.0,32,1,1,1,1,1,10,17,0,0,5,22,Back/neck/waist pain,Male,21.0,False,False
+S087,No pain,0,0,0,0,0,1,0,0.0,1,0,0,0,0,0,0,0,0,0,0,0,No pain,Female,30.0,False,False
+S088,Menstrual pain,1,1,0,0,1,0,1,1.2,48,1,1,1,1,2,10,20,0,4,3,27,Menstrual pain,Female,24.0,False,False
+S089,Back/neck/waist pain,1,1,0,1,0,0,2,2.2,288,2,3,1,2,3,13,24,1,1,7,33,Back/neck/waist pain,Female,24.0,False,False
+S090,Back/neck/waist pain,1,1,0,1,0,0,2,2.4,432,2,2,3,2,3,13,20,5,1,9,35,Back/neck/waist pain,Female,19.0,False,False
+S091,Menstrual pain,1,1,0,0,1,0,2,1.6,108,2,2,2,1,1,14,14,4,1,12,31,Menstrual pain,Female,22.0,False,False
+S092,Back/neck/waist pain,1,1,0,1,0,0,3,2.0,216,3,2,2,1,2,13,26,1,1,6,34,Back/neck/waist pain,Female,22.0,False,False
+S093,No pain,0,0,0,0,0,1,0,0.0,1,0,0,0,0,0,0,0,0,0,0,0,No pain,Male,24.0,False,False
+S094,Back/neck/waist pain,1,1,0,1,0,0,1,1.2,36,1,2,1,0,2,15,25,6,4,4,39,Back/neck/waist pain,Male,23.0,False,False
+S095,Back/neck/waist pain,1,1,0,1,0,0,2,1.2,48,2,1,1,1,1,11,20,1,0,6,27,Back/neck/waist pain,Female,23.0,False,False
+S096,Back/neck/waist pain,1,1,0,1,0,0,2,2.0,243,2,2,2,2,2,20,22,8,2,8,40,Back/neck/waist pain,Male,21.0,False,False
+S097,Headache,1,1,1,0,0,0,2,0.6,6,2,1,0,0,0,11,17,3,4,8,32,Headache,Male,22.0,False,False
+S098,Headache,1,1,1,0,0,0,1,0.8,16,1,1,1,0,1,11,14,1,1,3,19,Headache,Female,25.0,False,True
+S099,Back/neck/waist pain,1,1,0,1,0,0,2,1.6,72,2,1,0,2,3,18,29,4,4,5,42,Back/neck/waist pain,Male,20.0,False,True

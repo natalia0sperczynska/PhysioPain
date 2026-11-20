@@ -1,0 +1,230 @@
+﻿severity,check,modality,subject_id,other_subject,columns,detail
+ERROR,CATEGORY_VS_SURVEY,,S059,,,"folder: Menstrual pain, survey: Abdominal pain"
+ERROR,CATEGORY_VS_SURVEY,,S071,,,"folder: Menstrual pain, survey: Abdominal pain"
+ERROR,EXACT_COPY,eeg,S005,S006,"EEG: Delta, Theta, Alpha1, Alpha2, Beta1, Beta2, Gamma1, Gamma2, Attention, Meditation",Delta: identical; Theta: identical; Alpha1: identical; Alpha2: identical; Beta1: identical; Beta2: identical; Gamma1: identical; Gamma2: identical; Attention: identical; Meditation: identical
+ERROR,EXACT_COPY,watch,S005,S006,"E4 ACC: x, y, z",x: identical; y: identical; z: identical
+ERROR,EXACT_COPY,watch,S005,S006,E4 BVP: bvp,bvp: identical
+ERROR,EXACT_COPY,watch,S005,S006,E4 EDA: eda,eda: identical
+ERROR,EXACT_COPY,watch,S005,S006,E4 TEMP: temperature,temperature: identical
+ERROR,IDENTICAL_FILE_ACROSS_SUBJECTS,watch,S005,S006,,files with identical content for two participants
+ERROR,SURVEY_NO_PAIN_TYPE,survey,S001,,,pain type question left empty
+ERROR,SURVEY_NO_PAIN_TYPE,survey,S007,,,pain type question left empty
+ERROR,SURVEY_NO_PAIN_TYPE,survey,S050,,,pain type question left empty
+ERROR,SURVEY_NO_PAIN_TYPE,survey,S051,,,pain type question left empty
+WARN,DUPLICATE_TIMESTAMPS,eeg,S042,,time,"6 repeated timestamps, first at 776.1 s"
+WARN,DUPLICATE_TIMESTAMPS,eeg,S069,,time,"3 repeated timestamps, first at 1123.2 s"
+WARN,DUPLICATE_TIMESTAMPS,eeg,S088,,time,"5 repeated timestamps, first at 1349.1 s"
+WARN,DURATION_EEG_VS_WATCH,,S042,,,"EEG 15.9 min, watch 20.3 min"
+WARN,DURATION_EEG_VS_WATCH,,S062,,,"EEG 23.0 min, watch 11.1 min"
+WARN,DURATION_EEG_VS_WATCH,,S066,,,"EEG 21.0 min, watch 26.4 min"
+WARN,DURATION_EEG_VS_WATCH,,S071,,,"EEG 20.5 min, watch 24.4 min"
+WARN,DURATION_EEG_VS_WATCH,,S077,,,"EEG 21.8 min, watch 25.0 min"
+WARN,DURATION_EEG_VS_WATCH,,S078,,,"EEG 30.9 min, watch 23.5 min"
+WARN,DURATION_EEG_VS_WATCH,,S079,,,"EEG 15.7 min, watch 21.5 min"
+WARN,NO_EEG,eeg,S001,,,no file
+WARN,NO_EEG,eeg,S002,,,no file
+WARN,NO_EEG,eeg,S003,,,no file
+WARN,NO_EEG,eeg,S007,,,no file
+WARN,NO_EEG,eeg,S030,,,no file
+WARN,NO_EEG,eeg,S039,,,no file
+WARN,NO_EEG,eeg,S040,,,no file
+WARN,NO_EEG,eeg,S043,,,no file
+WARN,NO_EEG,eeg,S050,,,no file
+WARN,NO_EEG,eeg,S051,,,no file
+WARN,NO_EEG,eeg,S061,,,no file
+WARN,NO_EEG,eeg,S065,,,no file
+WARN,NO_EEG,eeg,S073,,,no file
+WARN,NO_EEG,eeg,S076,,,no file
+WARN,NO_EEG,eeg,S080,,,no file
+WARN,NO_EEG,eeg,S081,,,no file
+WARN,NO_WATCH,watch,S001,,,no file
+WARN,NO_WATCH,watch,S002,,,no file
+WARN,NO_WATCH,watch,S003,,,no file
+WARN,NO_WATCH,watch,S007,,,no file
+WARN,NO_WATCH,watch,S013,,,no file
+WARN,NO_WATCH,watch,S014,,,no file
+WARN,NO_WATCH,watch,S027,,,no file
+WARN,NO_WATCH,watch,S032,,,no file
+WARN,NO_WATCH,watch,S050,,,no file
+WARN,NO_WATCH,watch,S051,,,no file
+WARN,NO_WATCH,watch,S080,,,no file
+WARN,NO_WATCH,watch,S098,,,no file
+WARN,NO_WATCH,watch,S099,,,no file
+WARN,SAME_SESSION_START,watch,S005,S006,,identical E4 session start (2023-10-25 12:02 UTC): copy or logging error
+WARN,SHORT_RECORDING,watch,S062,,,11.1 min
+WARN,SURVEY_AGE_MISSING,survey,S006,,,
+WARN,SURVEY_AGE_OUT_OF_RANGE,survey,S013,,,age 52 (expected 18-35)
+WARN,SURVEY_AGE_OUT_OF_RANGE,survey,S062,,,age 64 (expected 18-35)
+WARN,SURVEY_AGE_OUT_OF_RANGE,survey,S082,,,age 44 (expected 18-35)
+WARN,SURVEY_AGE_OUT_OF_RANGE,survey,S083,,,age 39 (expected 18-35)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S004,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S005,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S006,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S008,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S009,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S010,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S011,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S012,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S013,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S014,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S015,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S016,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S017,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S018,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S019,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S020,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S021,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S022,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S023,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S024,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S025,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S026,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S027,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S028,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S029,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S031,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S032,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S033,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S034,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S035,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S036,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S037,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S038,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S041,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S044,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S045,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S046,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S047,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S048,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S049,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S052,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S053,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S054,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S055,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S056,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S057,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S058,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S059,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S060,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S062,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S063,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S064,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S066,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S067,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S068,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S070,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S071,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S072,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S074,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S075,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S077,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S078,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S079,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S082,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S083,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S084,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S085,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S086,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S087,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S089,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S090,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S091,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S092,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S093,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S094,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S095,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S096,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S097,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S098,,time,the last two rows share a timestamp (known artefact)
+INFO,DUPLICATE_TIMESTAMPS,eeg,S099,,time,the last two rows share a timestamp (known artefact)
+INFO,FROZEN_RUN,watch,S019,,x,72 s of the same value 36 from 949 s
+INFO,FROZEN_RUN,watch,S019,,y,65 s of the same value 0 from 1069 s
+INFO,FROZEN_RUN,watch,S020,,y,74 s of the same value -1 from 913 s
+INFO,FROZEN_RUN,watch,S022,,y,167 s of the same value 35 from 411 s
+INFO,FROZEN_RUN,watch,S025,,y,63 s of the same value -4 from 546 s
+INFO,FROZEN_RUN,watch,S031,,x,86 s of the same value -66 from 1118 s
+INFO,FROZEN_RUN,watch,S037,,y,63 s of the same value 8 from 33 s
+INFO,FROZEN_RUN,watch,S097,,y,70 s of the same value -1 from 969 s
+INFO,TIME_GAPS,eeg,S004,,time,"1 gaps, 1 s in total, longest 1 s"
+INFO,TIME_GAPS,eeg,S005,,time,"12 gaps, 14 s in total, longest 3 s"
+INFO,TIME_GAPS,eeg,S006,,time,"12 gaps, 14 s in total, longest 3 s"
+INFO,TIME_GAPS,eeg,S008,,time,"11 gaps, 16 s in total, longest 4 s"
+INFO,TIME_GAPS,eeg,S009,,time,"23 gaps, 41 s in total, longest 11 s"
+INFO,TIME_GAPS,eeg,S010,,time,"111 gaps, 159 s in total, longest 4 s"
+INFO,TIME_GAPS,eeg,S011,,time,"32 gaps, 61 s in total, longest 6 s"
+INFO,TIME_GAPS,eeg,S012,,time,"1 gaps, 1 s in total, longest 1 s"
+INFO,TIME_GAPS,eeg,S013,,time,"4 gaps, 19 s in total, longest 8 s"
+INFO,TIME_GAPS,eeg,S014,,time,"7 gaps, 12 s in total, longest 4 s"
+INFO,TIME_GAPS,eeg,S015,,time,"3 gaps, 5 s in total, longest 3 s"
+INFO,TIME_GAPS,eeg,S016,,time,"14 gaps, 26 s in total, longest 6 s"
+INFO,TIME_GAPS,eeg,S017,,time,"5 gaps, 7 s in total, longest 2 s"
+INFO,TIME_GAPS,eeg,S018,,time,"35 gaps, 50 s in total, longest 4 s"
+INFO,TIME_GAPS,eeg,S019,,time,"29 gaps, 47 s in total, longest 7 s"
+INFO,TIME_GAPS,eeg,S020,,time,"2 gaps, 3 s in total, longest 2 s"
+INFO,TIME_GAPS,eeg,S021,,time,"2 gaps, 2 s in total, longest 1 s"
+INFO,TIME_GAPS,eeg,S022,,time,"5 gaps, 8 s in total, longest 3 s"
+INFO,TIME_GAPS,eeg,S023,,time,"19 gaps, 25 s in total, longest 3 s"
+INFO,TIME_GAPS,eeg,S024,,time,"76 gaps, 140 s in total, longest 8 s"
+INFO,TIME_GAPS,eeg,S025,,time,"1 gaps, 1 s in total, longest 1 s"
+INFO,TIME_GAPS,eeg,S026,,time,"50 gaps, 76 s in total, longest 7 s"
+INFO,TIME_GAPS,eeg,S027,,time,"7 gaps, 12 s in total, longest 3 s"
+INFO,TIME_GAPS,eeg,S028,,time,"6 gaps, 7 s in total, longest 2 s"
+INFO,TIME_GAPS,eeg,S029,,time,"3 gaps, 3 s in total, longest 1 s"
+INFO,TIME_GAPS,eeg,S033,,time,"3 gaps, 7 s in total, longest 5 s"
+INFO,TIME_GAPS,eeg,S034,,time,"34 gaps, 48 s in total, longest 3 s"
+INFO,TIME_GAPS,eeg,S035,,time,"4 gaps, 4 s in total, longest 1 s"
+INFO,TIME_GAPS,eeg,S036,,time,"5 gaps, 6 s in total, longest 2 s"
+INFO,TIME_GAPS,eeg,S037,,time,"3 gaps, 3 s in total, longest 1 s"
+INFO,TIME_GAPS,eeg,S038,,time,"9 gaps, 22 s in total, longest 6 s"
+INFO,TIME_GAPS,eeg,S041,,time,"135 gaps, 392 s in total, longest 13 s"
+INFO,TIME_GAPS,eeg,S042,,time,"54 gaps, 110 s in total, longest 9 s"
+INFO,TIME_GAPS,eeg,S044,,time,"3 gaps, 3 s in total, longest 1 s"
+INFO,TIME_GAPS,eeg,S045,,time,"16 gaps, 37 s in total, longest 8 s"
+INFO,TIME_GAPS,eeg,S046,,time,"14 gaps, 26 s in total, longest 6 s"
+INFO,TIME_GAPS,eeg,S047,,time,"10 gaps, 13 s in total, longest 2 s"
+INFO,TIME_GAPS,eeg,S048,,time,"15 gaps, 23 s in total, longest 4 s"
+INFO,TIME_GAPS,eeg,S049,,time,"3 gaps, 5 s in total, longest 3 s"
+INFO,TIME_GAPS,eeg,S052,,time,"3 gaps, 3 s in total, longest 1 s"
+INFO,TIME_GAPS,eeg,S053,,time,"21 gaps, 32 s in total, longest 6 s"
+INFO,TIME_GAPS,eeg,S054,,time,"159 gaps, 386 s in total, longest 17 s"
+INFO,TIME_GAPS,eeg,S055,,time,"31 gaps, 59 s in total, longest 5 s"
+INFO,TIME_GAPS,eeg,S056,,time,"21 gaps, 24 s in total, longest 2 s"
+INFO,TIME_GAPS,eeg,S057,,time,"10 gaps, 11 s in total, longest 2 s"
+INFO,TIME_GAPS,eeg,S058,,time,"36 gaps, 65 s in total, longest 5 s"
+INFO,TIME_GAPS,eeg,S059,,time,"5 gaps, 7 s in total, longest 2 s"
+INFO,TIME_GAPS,eeg,S060,,time,"5 gaps, 9 s in total, longest 3 s"
+INFO,TIME_GAPS,eeg,S062,,time,"58 gaps, 76 s in total, longest 5 s"
+INFO,TIME_GAPS,eeg,S063,,time,"2 gaps, 2 s in total, longest 1 s"
+INFO,TIME_GAPS,eeg,S064,,time,"4 gaps, 6 s in total, longest 3 s"
+INFO,TIME_GAPS,eeg,S066,,time,"34 gaps, 55 s in total, longest 5 s"
+INFO,TIME_GAPS,eeg,S067,,time,"1 gaps, 1 s in total, longest 1 s"
+INFO,TIME_GAPS,eeg,S068,,time,"14 gaps, 20 s in total, longest 3 s"
+INFO,TIME_GAPS,eeg,S069,,time,"53 gaps, 110 s in total, longest 8 s"
+INFO,TIME_GAPS,eeg,S070,,time,"3 gaps, 4 s in total, longest 2 s"
+INFO,TIME_GAPS,eeg,S071,,time,"17 gaps, 19 s in total, longest 2 s"
+INFO,TIME_GAPS,eeg,S072,,time,"80 gaps, 265 s in total, longest 19 s"
+INFO,TIME_GAPS,eeg,S074,,time,"3 gaps, 3 s in total, longest 1 s"
+INFO,TIME_GAPS,eeg,S075,,time,"1 gaps, 2 s in total, longest 2 s"
+INFO,TIME_GAPS,eeg,S077,,time,"33 gaps, 54 s in total, longest 9 s"
+INFO,TIME_GAPS,eeg,S078,,time,"22 gaps, 27 s in total, longest 3 s"
+INFO,TIME_GAPS,eeg,S079,,time,"22 gaps, 33 s in total, longest 7 s"
+INFO,TIME_GAPS,eeg,S082,,time,"11 gaps, 17 s in total, longest 3 s"
+INFO,TIME_GAPS,eeg,S083,,time,"8 gaps, 8 s in total, longest 1 s"
+INFO,TIME_GAPS,eeg,S084,,time,"2 gaps, 2 s in total, longest 1 s"
+INFO,TIME_GAPS,eeg,S085,,time,"94 gaps, 160 s in total, longest 7 s"
+INFO,TIME_GAPS,eeg,S086,,time,"5 gaps, 10 s in total, longest 4 s"
+INFO,TIME_GAPS,eeg,S087,,time,"109 gaps, 184 s in total, longest 8 s"
+INFO,TIME_GAPS,eeg,S088,,time,"51 gaps, 87 s in total, longest 7 s"
+INFO,TIME_GAPS,eeg,S089,,time,"6 gaps, 12 s in total, longest 5 s"
+INFO,TIME_GAPS,eeg,S090,,time,"1 gaps, 2 s in total, longest 2 s"
+INFO,TIME_GAPS,eeg,S091,,time,"10 gaps, 10 s in total, longest 1 s"
+INFO,TIME_GAPS,eeg,S092,,time,"50 gaps, 80 s in total, longest 4 s"
+INFO,TIME_GAPS,eeg,S093,,time,"8 gaps, 9 s in total, longest 2 s"
+INFO,TIME_GAPS,eeg,S094,,time,"19 gaps, 21 s in total, longest 2 s"
+INFO,TIME_GAPS,eeg,S095,,time,"43 gaps, 68 s in total, longest 9 s"
+INFO,TIME_GAPS,eeg,S096,,time,"16 gaps, 22 s in total, longest 4 s"
+INFO,TIME_GAPS,eeg,S097,,time,"1 gaps, 1 s in total, longest 1 s"
+INFO,TIME_GAPS,eeg,S098,,time,"34 gaps, 48 s in total, longest 6 s"
+INFO,TIME_GAPS,eeg,S099,,time,"80 gaps, 265 s in total, longest 24 s"
+INFO,TIME_JITTER,eeg,S074,,time,time goes back by < 1 s 1 time(s): row 772 (0.4 s)
+INFO,TIME_JITTER,eeg,S084,,time,time goes back by < 1 s 1 time(s): row 761 (0.7 s)

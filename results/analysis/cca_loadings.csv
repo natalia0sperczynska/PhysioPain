@@ -1,0 +1,11 @@
+﻿block,variable,loading
+physiology,hr_mean,0.48274522852859486
+physiology,hrv_rmssd,-0.1466623626483495
+physiology,eda_scl,-0.15904459950473995
+physiology,eda_scr_per_min,-0.2728623754781467
+physiology,bvp_amplitude,-0.5297863713087874
+physiology,eeg_rel_alpha,-0.4927035909941219
+pain,PPI_Score,0.33604883549083014
+pain,PPI_Composite,0.20732178079436375
+pain,PRI_Total,0.3240030726944204
+pain,NWC,0.5850429644196754
