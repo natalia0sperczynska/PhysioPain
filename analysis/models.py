@@ -7,6 +7,13 @@ Functions::
     cca_permutation   first canonical correlation between the physiological and the pain block
                       (rank-transformed; scikit-learn CCA), p-value from a permutation test (own loop:
                       scikit-learn has no test)
+    composite_index   all features combined: mean of standardised features signed by their expected
+                      direction with pain (weights fixed in advance)
+    feature_combinations
+                      every combination (subset) of the features combined the same way, vs one pain variable
+    feature_combinations_data_signs
+                      the same with each feature's sign taken from the data, p-values from a permutation
+                      test that repeats the sign choice (p_perm per combination, p_max for the best of all)
     moderation        does the feature-intensity association differ between pain types? (rank OLS with
                       feature x type interaction, F-test), pain groups only
 """
@@ -14,6 +21,7 @@ Functions::
 from __future__ import annotations
 
 import warnings
+from itertools import combinations
 from collections.abc import Sequence
 from typing import Any
 
@@ -169,3 +177,118 @@ def moderation(
         a = anova_lm(reduced, full)
     out.update(F_interaction=a["F"].iloc[1], p_interaction=a["Pr(>F)"].iloc[1])
     return out
+
+
+# --------------------------------------------------------------------------- #
+# Composite index (pre-specified combination of features)
+# --------------------------------------------------------------------------- #
+def composite_index(df: pd.DataFrame, directions: dict[str, int]) -> pd.Series:
+    """Mean of the standardised features, each multiplied by its expected direction with pain.
+
+    .. math:: I_i = \\frac{1}{K}\\sum_{f=1}^{K} s_f \\, \\frac{x_{if} - \\bar{x}_f}{\\mathrm{SD}_f},
+              \\qquad s_f = \\pm 1 \\text{ (config hypotheses)}
+
+    Higher index = more of the expected pain pattern. The weights are fixed in advance (+1 / -1),
+    not fitted to the pain data, so the index cannot over-fit the way CCA can. Participants
+    without every feature get NaN, so all values are averages of the same K features.
+    """
+    feats = list(directions)
+    z = df[feats].apply(lambda s: (s - s.mean()) / s.std())
+    return (z * pd.Series(directions)).mean(axis=1, skipna=False)
+
+
+# --------------------------------------------------------------------------- #
+# Every combination of features vs a pain variable
+# --------------------------------------------------------------------------- #
+def feature_combinations(df: pd.DataFrame, directions: dict[str, int], pain_var: str,
+                         min_group_n: int = 5) -> pd.DataFrame:
+    """Effect of EVERY combination (subset) of the features, against one pain variable.
+
+    For a subset S the combination is c = mean over f in S of s_f z_f, where z is the z-score of the
+    feature and s = +1 / -1 its expected direction with pain (so that features expected to move in
+    opposite directions add up instead of cancelling out). Subsets of size 1 are the single features,
+    the subset of all features is the composite index. With K features there are 2^K - 1 subsets
+    (63 for six). Effect = Cliff's delta (binary pain variable) or Spearman rho (ordinal), as in the
+    single-feature tests; > 0 = in the expected direction. q = BH-FDR over all subsets.
+    """
+    feats = list(directions)
+    z = df[feats].apply(lambda s: (s - s.mean()) / s.std()) * pd.Series(directions)
+    binary = set(df[pain_var].dropna().unique()) <= {0, 1}
+    rows = []
+    for k in range(1, len(feats) + 1):
+        for subset in combinations(feats, k):
+            d = pd.DataFrame({"c": z[list(subset)].mean(axis=1, skipna=False), "y": df[pain_var]}).dropna()
+            row = {"pain_variable": pain_var, "k": k, "features": " + ".join(subset), "n": len(d)}
+            if binary:
+                x1, x0 = d.loc[d["y"] == 1, "c"].to_numpy(), d.loc[d["y"] == 0, "c"].to_numpy()
+                if min(len(x1), len(x0)) >= min_group_n:
+                    row["effect"] = float(np.sign(x1[:, None] - x0[None, :]).mean())  # Cliff's delta
+                    row["p"] = stats.mannwhitneyu(x1, x0, alternative="two-sided").pvalue
+            elif len(d) >= 10:
+                row["effect"], row["p"] = stats.spearmanr(d["c"], d["y"])
+            rows.append(row)
+    out = pd.DataFrame(rows)
+    ok = out["p"].notna()
+    out.loc[ok, "q"] = stats.false_discovery_control(out.loc[ok, "p"], method="bh")
+    return out
+
+
+def _effect(c: np.ndarray, y: np.ndarray, binary: bool) -> float:
+    """Cliff's delta (binary y, from the Mann-Whitney U) or Spearman rho of c with y."""
+    r = rankdata(c)
+    if binary:
+        n1, n0 = int((y == 1).sum()), int((y == 0).sum())
+        u = r[y == 1].sum() - n1 * (n1 + 1) / 2
+        return 2 * u / (n1 * n0) - 1
+    ry = rankdata(y)
+    return float(np.corrcoef(r, ry)[0, 1])
+
+
+def feature_combinations_data_signs(df: pd.DataFrame, features: Sequence[str], pain_var: str,
+                                    n_perm: int, seed: int = 0, min_group_n: int = 5) -> pd.DataFrame:
+    """Every combination of features with the SIGN of each feature taken from the data.
+
+    Each feature gets the sign of its own effect on the pain variable (+1 if higher with pain, -1 if
+    lower), so no feature cancels another and every combination accumulates the effects. Because the
+    signs are chosen after looking at the data, the effect is biased upwards even for pure noise. The
+    p-values therefore come from a permutation test that repeats the WHOLE procedure (the pain variable
+    is shuffled, the signs are chosen again from the shuffled data, all combinations recomputed):
+
+        p_perm  share of shuffles in which this combination reaches at least the observed effect
+        p_max   share of shuffles in which the BEST of all combinations reaches it (family-wise:
+                corrects for picking the best of the 2^K - 1 combinations)
+    """
+    feats = list(features)
+    d = df[[*feats, pain_var]].dropna(subset=[pain_var])
+    y = d[pain_var].to_numpy(float)
+    binary = set(np.unique(y)) <= {0, 1}
+    z = d[feats].apply(lambda s: (s - s.mean()) / s.std()).to_numpy(float)
+    subsets = [s for k in range(1, len(feats) + 1) for s in combinations(range(len(feats)), k)]
+    valid = [np.isfinite(z[:, list(s)]).all(axis=1) for s in subsets]
+    usable = [v.sum() >= 10 and (not binary or min((y[v] == 1).sum(), (y[v] == 0).sum()) >= min_group_n)
+              for v in valid]
+
+    def run(yy: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        signs = np.array([np.sign(_effect(z[ok, f], yy[ok], binary)) or 1.0
+                          for f in range(len(feats)) for ok in [np.isfinite(z[:, f])]])
+        zs = z * signs
+        eff = np.array([_effect(zs[v][:, list(s)].mean(axis=1), yy[v], binary) if u else np.nan
+                        for s, v, u in zip(subsets, valid, usable)])
+        return eff, signs
+
+    observed, signs = run(y)
+    rng = np.random.default_rng(seed)
+    null = np.array([run(rng.permutation(y))[0] for _ in range(n_perm)])  # (n_perm, subsets)
+    best = np.nanmax(null, axis=1)
+    sign_txt = {f: "+" if s > 0 else "−" for f, s in zip(feats, signs)}
+    return pd.DataFrame({
+        "pain_variable": pain_var,
+        "k": [len(s) for s in subsets],
+        "features": [" + ".join(feats[i] for i in s) for s in subsets],
+        "signs": [" ".join(sign_txt[feats[i]] for i in s) for s in subsets],
+        "n": [int(v.sum()) for v in valid],
+        "effect": observed,
+        "null_95": np.nanpercentile(null, 95, axis=0),
+        "p_perm": (1 + (null >= observed).sum(axis=0)) / (1 + n_perm),
+        "p_max": (1 + (best[:, None] >= observed).sum(axis=0)) / (1 + n_perm),
+    })

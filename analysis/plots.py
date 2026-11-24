@@ -1,4 +1,5 @@
-"""Step 5 figures (plotly): forest plot, features by pain group / intensity, effect heatmap, CCA loadings."""
+"""Step 5 figures (plotly): forest plot, features by pain group / intensity, effect heatmap, CCA loadings,
+every combination of features vs pain."""
 
 from __future__ import annotations
 
@@ -191,4 +192,71 @@ def plot_confirmatory_heatmap(results: pd.DataFrame, title: str = "Confirmatory 
     )
     fig.update_yaxes(autorange="reversed")
     fig.update_layout(title=title, height=140 + 60 * len(feats))
+    return fig
+
+
+def plot_feature_combinations(results: pd.DataFrame, title: str = "Every combination of features vs pain",
+                              sig: str = "q") -> go.Figure:
+    """One panel per pain variable: every combination as a point, x = number of features combined,
+    y = effect (> 0: in the expected direction with pain). Filled red = ``sig`` < 0.05; hover = features, n, p.
+    If the table has ``null_95`` (signs from the data), a grey dash marks the chance level of each combination.
+    """
+    pvars = list(dict.fromkeys(results["pain_variable"]))
+    fig = make_subplots(rows=1, cols=len(pvars), shared_yaxes=True, horizontal_spacing=0.05,
+                        subplot_titles=[EFFECT_LABEL.get(p, f"Spearman ρ with {p}") for p in pvars])
+    rng = np.random.default_rng(0)
+    for j, pv in enumerate(pvars, start=1):
+        r = results[results["pain_variable"] == pv]
+        jitter = r["k"] + rng.uniform(-0.15, 0.15, len(r))
+        if "null_95" in r:
+            fig.add_trace(go.Scatter(x=jitter, y=r["null_95"], mode="markers", name="chance level (95th pct.)",
+                                     marker=dict(symbol="line-ew-open", size=12, color="grey"),
+                                     showlegend=j == 1, hoverinfo="skip"), row=1, col=j)
+        fig.add_trace(go.Scatter(
+            x=jitter, y=r["effect"], mode="markers", name="combination", showlegend=False,
+            marker=dict(size=9, color=np.where(r[sig] < 0.05, ADJ, "white"), line=dict(color=RAW, width=1.5)),
+            customdata=r[["features", "n", sig]].to_numpy(),
+            hovertemplate="%{customdata[0]}<br>effect %{y:.2f}, n %{customdata[1]}"
+                          f"<br>{sig} %{{customdata[2]:.3f}}<extra></extra>"), row=1, col=j)
+        fig.add_hline(y=0, line=dict(color="grey", dash="dot"), row=1, col=j)
+        fig.update_xaxes(title="number of features combined", dtick=1, row=1, col=j)
+    fig.update_yaxes(title="effect (> 0: as expected with pain)" if "null_95" not in results
+                     else "effect (signs from the data)", range=[-0.6, 0.8], row=1, col=1)
+    fig.update_layout(title=title, height=450, width=1000, plot_bgcolor="white",
+                      legend=dict(orientation="h", y=-0.2))
+    return fig
+
+
+SHORT = {"hr_mean": "HR", "hrv_rmssd": "RMSSD", "eda_scl": "SCL", "eda_scr_per_min": "SCR/min",
+         "bvp_amplitude": "Pulse amp.", "eeg_rel_alpha": "Alpha"}
+
+
+def plot_combinations_heatmap(results: pd.DataFrame, top: int | None = None,
+                              title: str = "Every combination of features vs pain (* q < 0.05)",
+                              sig: str = "q", colorbar_title: str = "effect<br>(> 0: as<br>expected)") -> go.Figure:
+    """Heatmap like the confirmatory one: rows = combinations (grouped by the number of features),
+    columns = pain variables; colour and text = effect (> 0: in the expected direction), * = q < 0.05.
+
+    top: show only the ``top`` combinations with the largest |effect| in any column (default: all).
+    sig: column whose values < 0.05 get a * (``q`` for fixed signs, ``p_max`` for signs from the data).
+    """
+    eff = results.pivot(index="features", columns="pain_variable", values="effect")
+    q = results.pivot(index="features", columns="pain_variable", values=sig).reindex_like(eff)
+    k = results.drop_duplicates("features").set_index("features")["k"]
+    order = results.drop_duplicates("features")["features"]  # k = 1, 2, ... in itertools order
+    if top:
+        order = eff.abs().max(axis=1).sort_values(ascending=False).index[:top]
+        order = sorted(order, key=lambda f: (k[f], -eff.loc[f].abs().max()))
+    eff, q = eff.loc[order], q.loc[order]
+    cols = [c for c in dict.fromkeys(results["pain_variable"])]
+    eff, q = eff[cols], q[cols]
+    labels = [f"({k[f]}) " + " + ".join(SHORT.get(x, x) for x in f.split(" + ")) for f in eff.index]
+    text = eff.round(2).astype(str).where(eff.notna(), "") + np.where(q < 0.05, "*", "")
+    fig = go.Figure(go.Heatmap(
+        z=eff.to_numpy(), x=[EFFECT_LABEL.get(c, f"Spearman ρ with {c}") for c in cols], y=labels,
+        zmin=-0.5, zmax=0.5, colorscale="RdBu_r", text=text.to_numpy(), texttemplate="%{text}",
+        colorbar=dict(title=colorbar_title), xgap=1, ygap=1))
+    fig.update_yaxes(autorange="reversed", tickfont=dict(size=11))
+    fig.update_xaxes(side="top")
+    fig.update_layout(title=title, height=160 + 22 * len(eff), width=820, plot_bgcolor="white")
     return fig
