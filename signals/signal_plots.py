@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import math
 from collections.abc import Sequence
-from pathlib import Path
 from typing import Any, NamedTuple
 
 import numpy as np
@@ -37,15 +36,17 @@ from signals.signal_analysis import (
 )
 from signals.signal_preprocessing import bvp_filter_and_peaks
 from utilis.definitions import EEG_BANDS, EEG_MARKERS, SUBJECT_COL
+from utilis.figure_save import save_fig
 
 _TIME_COLS = frozenset({"Time_sec", "Time_min"})
 
 
-def _show_plotly(fig: go.Figure, save: str | Path | None = None) -> None:
-    """Show a plotly figure; ``save`` = optional path of an HTML copy."""
+def _show_plotly(fig: go.Figure, save: str | None = None) -> None:
+    """Show a plotly figure; ``save`` = optional figure name for utilis.figure_save.save_fig
+    (saved under results/figures, e.g. ``'eda_signals/S012_eeg'``)."""
     fig.show()
     if save is not None:
-        fig.write_html(str(save))
+        save_fig(fig, save)
 
 
 def _grid(n: int, ncols: int) -> tuple[int, int]:
@@ -82,7 +83,7 @@ def _time_axis(df: pd.DataFrame) -> tuple[pd.Series, str]:
 def plot_eeg(
     df: pd.DataFrame,
     title: str = "",
-    save: Path | None = None,
+    save: str | None = None,
 ) -> None:
     """One panel per NeuroSky band power (Delta ... Gamma2) over time [min] of one recording."""
     bands = [b for b in EEG_BANDS if b in df.columns]
@@ -116,7 +117,7 @@ def plot_eeg(
 def plot_meditation_attention(
     df: pd.DataFrame,
     title: str = "",
-    save: Path | None = None,
+    save: str | None = None,
 ) -> None:
     """Attention and Meditation eSense values (0-100) over time [min]."""
     markers = [m for m in EEG_MARKERS if m in df.columns]
@@ -151,7 +152,7 @@ def plot_bvp(
     df: pd.DataFrame,
     title: str = "",
     detail_window_sec: float = 30.0,
-    save: Path | None = None,
+    save: str | None = None,
 ) -> None:
     """Raw BVP: the whole recording (top) and the first ``detail_window_sec`` seconds (bottom),
     where single pulse waves must be visible.
@@ -218,7 +219,7 @@ def plot_bvp(
 def plot_eda(
     df: pd.DataFrame,
     title: str = "",
-    save: Path | None = None,
+    save: str | None = None,
 ) -> None:
     """Electrodermal activity [uS] over time [min]."""
     fig = go.Figure()
@@ -237,7 +238,7 @@ def plot_eda(
 def plot_temp(
     df: pd.DataFrame,
     title: str = "",
-    save: Path | None = None,
+    save: str | None = None,
 ) -> None:
     """Skin temperature [C] over time [min]; values <= 25 C (watch off the wrist) are not drawn."""
     fig = go.Figure()
@@ -265,7 +266,7 @@ def plot_temp(
 def plot_acc(
     df: pd.DataFrame,
     title: str = "",
-    save: Path | None = None,
+    save: str | None = None,
 ) -> None:
     """Accelerometer axes x, y, z (units of 1/64 g) and the magnitude sqrt(x^2 + y^2 + z^2)."""
     acc_mag = np.sqrt(df["x"] ** 2 + df["y"] ** 2 + df["z"] ** 2)
@@ -412,7 +413,7 @@ def plot_group(
     df_group: pd.DataFrame,
     signal_col: str,
     title: str = "",
-    save: Path | None = None,
+    save: str | None = None,
     bin_sec: float = 1.0,
     min_n: int = 3,
     show_individual: bool = True,
@@ -469,7 +470,7 @@ def _group_rows(
     min_n: int,
     show_individual: bool,
     show_stats: bool,
-    save: Path | None,
+    save: str | None,
     colors: Sequence[str] | None = None,
     clip_low: float | None = None,
     row_height: int = 170,
@@ -510,7 +511,7 @@ def _group_rows(
 def plot_group_eeg(
     df_group: pd.DataFrame,
     title: str = "EEG - group",
-    save: Path | None = None,
+    save: str | None = None,
     bin_sec: float = 1.0,
     min_n: int = 3,
     show_individual: bool = True,
@@ -526,7 +527,7 @@ def plot_group_eeg(
 def plot_group_markers(
     df_group: pd.DataFrame,
     title: str = "Attention and Meditation - group",
-    save: Path | None = None,
+    save: str | None = None,
     bin_sec: float = 1.0,
     min_n: int = 3,
     show_individual: bool = False,
@@ -571,7 +572,7 @@ def plot_group_temp(df_group: pd.DataFrame, title: str = "Temperature - group", 
 def plot_group_acc(
     df_group: pd.DataFrame,
     title: str = "Accelerometer - group",
-    save: Path | None = None,
+    save: str | None = None,
     bin_sec: float = 1.0,
     min_n: int = 3,
     show_individual: bool = True,
@@ -596,7 +597,7 @@ def plot_group_acc(
 def plot_group_bvp(
     df_group: pd.DataFrame,
     title: str = "BVP - group",
-    save: Path | None = None,
+    save: str | None = None,
     amp_bin_sec: float = 5.0,
     detail_window_sec: float = 10.0,
     n_detail: int = 6,
@@ -661,7 +662,7 @@ def plot_temp_features(
     max_subjects: int | None = None,
     step: int = 4,
     title: str = "Temperature - extracted features",
-    save: Path | None = None,
+    save: str | None = None,
 ) -> None:
     """Check temp_mean / temp_slope visually: filtered signal, mean (dotted black),
     fitted slope (red), grey = trimmed start. subject_col=None -> one recording."""
@@ -722,7 +723,7 @@ def plot_eda_features(
     step: int = 2,
     min_amplitude: float = 0.01,
     title: str = "EDA - extracted features",
-    save: Path | None = None,
+    save: str | None = None,
 ) -> None:
     """Check SCL / SCR: grey = signal, line = tonic (SCL), red dots = counted SCRs
     (amplitude >= min_amplitude uS), grey x = smaller peaks that are NOT counted."""
@@ -855,7 +856,7 @@ def plot_hr_subject(
     t0: float | None = None,
     view_sec: float = 20.0,
     title: str = "",
-    save: Path | None = None,
+    save: str | None = None,
     **kw: Any,
 ) -> None:
     """Diagnostics of HR for ONE subject (raw BVP DataFrame), three panels:
@@ -974,7 +975,7 @@ def plot_feature_strip(
     id_col: str = SUBJECT_COL,
     ncols: int = 4,
     title: str = "Extracted features",
-    save: Path | None = None,
+    save: str | None = None,
 ) -> None:
     """Distribution of every feature (box + one point per subject; hover = subject id)."""
     columns = list(columns)
@@ -1016,7 +1017,7 @@ def plot_feature_bars(
     threshold: float | None = None,
     higher_is_better: bool = True,
     title: str = "",
-    save: Path | None = None,
+    save: str | None = None,
 ) -> None:
     """One bar per subject, sorted; bars beyond ``threshold`` (the bad side) are red."""
     d = features[[id_col, column]].dropna().sort_values(column)
@@ -1046,7 +1047,7 @@ def plot_feature_bars(
 
 
 def plot_window_usability(
-    windows: pd.DataFrame, id_col: str = SUBJECT_COL, title: str = "Usable analysis windows", save: Path | None = None
+    windows: pd.DataFrame, id_col: str = SUBJECT_COL, title: str = "Usable analysis windows", save: str | None = None
 ) -> None:
     """One heatmap per modality: rows = participants, columns = windows; dark = usable window.
 

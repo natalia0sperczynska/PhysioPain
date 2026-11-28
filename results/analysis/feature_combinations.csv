@@ -1,0 +1,127 @@
+﻿pain_variable,k,features,n,effect,p,q
+pain_group,1,hr_mean,66,0.030864197530864196,0.8745048833350071,1.0
+pain_group,1,hrv_rmssd,66,-0.13271604938271606,0.479834288955049,1.0
+pain_group,1,eda_scl,81,-0.09292929292929293,0.5801305444094255,1.0
+pain_group,1,eda_scr_per_min,81,-0.1414141414141414,0.3965342088417173,1.0
+pain_group,1,bvp_amplitude,66,0.2222222222222222,0.23455828168553128,1.0
+pain_group,1,eeg_rel_alpha,74,0.11290322580645161,0.5427991998199972,1.0
+pain_group,2,hr_mean + hrv_rmssd,66,-0.037037037037037035,0.8483772946422634,1.0
+pain_group,2,hr_mean + eda_scl,66,-0.015432098765432098,0.9403633390052124,1.0
+pain_group,2,hr_mean + eda_scr_per_min,66,-0.07716049382716049,0.6837756835574884,1.0
+pain_group,2,hr_mean + bvp_amplitude,66,0.25,0.18079050724442403,1.0
+pain_group,2,hr_mean + eeg_rel_alpha,58,0.0,1.0,1.0
+pain_group,2,hrv_rmssd + eda_scl,66,-0.08024691358024691,0.6716085009243313,1.0
+pain_group,2,hrv_rmssd + eda_scr_per_min,66,-0.14814814814814814,0.42970597571342206,1.0
+pain_group,2,hrv_rmssd + bvp_amplitude,66,0.10802469135802469,0.5662602604626921,1.0
+pain_group,2,hrv_rmssd + eeg_rel_alpha,58,-0.11666666666666667,0.571340389806108,1.0
+pain_group,2,eda_scl + eda_scr_per_min,81,-0.11313131313131314,0.49981862850228476,1.0
+pain_group,2,eda_scl + bvp_amplitude,66,0.10493827160493827,0.5775665705521912,1.0
+pain_group,2,eda_scl + eeg_rel_alpha,69,0.005847953216374269,0.9810545878734923,1.0
+pain_group,2,eda_scr_per_min + bvp_amplitude,66,0.027777777777777776,0.8876220303258113,1.0
+pain_group,2,eda_scr_per_min + eeg_rel_alpha,69,-0.10526315789473684,0.5741110908524163,1.0
+pain_group,2,bvp_amplitude + eeg_rel_alpha,58,0.19166666666666668,0.34896297399990106,1.0
+pain_group,3,hr_mean + hrv_rmssd + eda_scl,66,-0.018518518518518517,0.9271442858592241,1.0
+pain_group,3,hr_mean + hrv_rmssd + eda_scr_per_min,66,-0.12037037037037036,0.5221280728977433,1.0
+pain_group,3,hr_mean + hrv_rmssd + bvp_amplitude,66,0.14814814814814814,0.42970597571342206,1.0
+pain_group,3,hr_mean + hrv_rmssd + eeg_rel_alpha,58,-0.004166666666666667,0.9917880481027298,1.0
+pain_group,3,hr_mean + eda_scl + eda_scr_per_min,66,-0.08333333333333333,0.6595267702656296,1.0
+pain_group,3,hr_mean + eda_scl + bvp_amplitude,66,0.18518518518518517,0.3225668841625393,1.0
+pain_group,3,hr_mean + eda_scl + eeg_rel_alpha,58,-0.0375,0.8611034177874562,1.0
+pain_group,3,hr_mean + eda_scr_per_min + bvp_amplitude,66,0.07716049382716049,0.6837756835574884,1.0
+pain_group,3,hr_mean + eda_scr_per_min + eeg_rel_alpha,58,-0.04583333333333333,0.8288793385264959,1.0
+pain_group,3,hr_mean + bvp_amplitude + eeg_rel_alpha,58,0.14583333333333334,0.4775979399985453,1.0
+pain_group,3,hrv_rmssd + eda_scl + eda_scr_per_min,66,-0.09876543209876543,0.6004925014988185,1.0
+pain_group,3,hrv_rmssd + eda_scl + bvp_amplitude,66,0.09567901234567901,0.6121076360979556,1.0
+pain_group,3,hrv_rmssd + eda_scl + eeg_rel_alpha,58,-0.05416666666666667,0.7969406868419808,1.0
+pain_group,3,hrv_rmssd + eda_scr_per_min + bvp_amplitude,66,0.027777777777777776,0.8876220303258113,1.0
+pain_group,3,hrv_rmssd + eda_scr_per_min + eeg_rel_alpha,58,-0.1,0.6285705118205208,1.0
+pain_group,3,hrv_rmssd + bvp_amplitude + eeg_rel_alpha,58,0.10833333333333334,0.5996463183488616,1.0
+pain_group,3,eda_scl + eda_scr_per_min + bvp_amplitude,66,-0.043209876543209874,0.822415259699442,1.0
+pain_group,3,eda_scl + eda_scr_per_min + eeg_rel_alpha,69,-0.1286549707602339,0.4910392988755333,1.0
+pain_group,3,eda_scl + bvp_amplitude + eeg_rel_alpha,58,0.058333333333333334,0.7810944190568666,1.0
+pain_group,3,eda_scr_per_min + bvp_amplitude + eeg_rel_alpha,58,0.05416666666666667,0.7969406868419808,1.0
+pain_group,4,hr_mean + hrv_rmssd + eda_scl + eda_scr_per_min,66,-0.05864197530864197,0.7584130677781573,1.0
+pain_group,4,hr_mean + hrv_rmssd + eda_scl + bvp_amplitude,66,0.10493827160493827,0.5775665705521912,1.0
+pain_group,4,hr_mean + hrv_rmssd + eda_scl + eeg_rel_alpha,58,-0.0125,0.9589576318383186,1.0
+pain_group,4,hr_mean + hrv_rmssd + eda_scr_per_min + bvp_amplitude,66,0.024691358024691357,0.9007700297903631,1.0
+pain_group,4,hr_mean + hrv_rmssd + eda_scr_per_min + eeg_rel_alpha,58,-0.10833333333333334,0.5996463183488616,1.0
+pain_group,4,hr_mean + hrv_rmssd + bvp_amplitude + eeg_rel_alpha,58,0.10833333333333334,0.5996463183488616,1.0
+pain_group,4,hr_mean + eda_scl + eda_scr_per_min + bvp_amplitude,66,0.033950617283950615,0.8614221328547261,1.0
+pain_group,4,hr_mean + eda_scl + eda_scr_per_min + eeg_rel_alpha,58,-0.04583333333333333,0.8288793385264959,1.0
+pain_group,4,hr_mean + eda_scl + bvp_amplitude + eeg_rel_alpha,58,0.0875,0.673035366212144,1.0
+pain_group,4,hr_mean + eda_scr_per_min + bvp_amplitude + eeg_rel_alpha,58,0.020833333333333332,0.9261966881074654,1.0
+pain_group,4,hrv_rmssd + eda_scl + eda_scr_per_min + bvp_amplitude,66,0.012345679012345678,0.9535988436095455,1.0
+pain_group,4,hrv_rmssd + eda_scl + eda_scr_per_min + eeg_rel_alpha,58,-0.0375,0.8611034177874562,1.0
+pain_group,4,hrv_rmssd + eda_scl + bvp_amplitude + eeg_rel_alpha,58,0.08333333333333333,0.6881248045574726,1.0
+pain_group,4,hrv_rmssd + eda_scr_per_min + bvp_amplitude + eeg_rel_alpha,58,-0.0125,0.9589576318383186,1.0
+pain_group,4,eda_scl + eda_scr_per_min + bvp_amplitude + eeg_rel_alpha,58,-0.075,0.7186737964419845,1.0
+pain_group,5,hr_mean + hrv_rmssd + eda_scl + eda_scr_per_min + bvp_amplitude,66,0.037037037037037035,0.8483772946422634,1.0
+pain_group,5,hr_mean + hrv_rmssd + eda_scl + eda_scr_per_min + eeg_rel_alpha,58,-0.05,0.8128711058199991,1.0
+pain_group,5,hr_mean + hrv_rmssd + eda_scl + bvp_amplitude + eeg_rel_alpha,58,0.1,0.6285705118205208,1.0
+pain_group,5,hr_mean + hrv_rmssd + eda_scr_per_min + bvp_amplitude + eeg_rel_alpha,58,-0.004166666666666667,0.9917880481027298,1.0
+pain_group,5,hr_mean + eda_scl + eda_scr_per_min + bvp_amplitude + eeg_rel_alpha,58,-0.004166666666666667,0.9917880481027298,1.0
+pain_group,5,hrv_rmssd + eda_scl + eda_scr_per_min + bvp_amplitude + eeg_rel_alpha,58,-0.016666666666666666,0.9425650138676742,1.0
+pain_group,6,hr_mean + hrv_rmssd + eda_scl + eda_scr_per_min + bvp_amplitude + eeg_rel_alpha,58,0.0,1.0,1.0
+PPI_Score,1,hr_mean,66,0.01247986592575139,0.920778138312656,0.9996211129612367
+PPI_Score,1,hrv_rmssd,66,-0.1777193363924908,0.15340558580394623,0.9996211129612367
+PPI_Score,1,eda_scl,81,-0.10636918475572332,0.34459350770914593,0.9996211129612367
+PPI_Score,1,eda_scr_per_min,81,-0.11800824967794624,0.2940685436730338,0.9996211129612367
+PPI_Score,1,bvp_amplitude,66,0.08185323827772235,0.5135170918392372,0.9996211129612367
+PPI_Score,1,eeg_rel_alpha,74,0.12165023032732161,0.3018381204687633,0.9996211129612367
+PPI_Score,2,hr_mean + hrv_rmssd,66,-0.09146143955273855,0.46516269686024697,0.9996211129612367
+PPI_Score,2,hr_mean + eda_scl,66,0.001295487812361736,0.9917631822904132,0.9996211129612367
+PPI_Score,2,hr_mean + eda_scr_per_min,66,0.0032819024579830644,0.979135355509809,0.9996211129612367
+PPI_Score,2,hr_mean + bvp_amplitude,66,0.14263320814102712,0.25325852359190504,0.9996211129612367
+PPI_Score,2,hr_mean + eeg_rel_alpha,58,0.030786586040790966,0.8185471478267127,0.9996211129612367
+PPI_Score,2,hrv_rmssd + eda_scl,66,-0.16562811681044792,0.18382806157480724,0.9996211129612367
+PPI_Score,2,hrv_rmssd + eda_scr_per_min,66,-0.16610312900831392,0.18255614501932402,0.9996211129612367
+PPI_Score,2,hrv_rmssd + bvp_amplitude,66,-0.037245274605399906,0.7665399982076431,0.9996211129612367
+PPI_Score,2,hrv_rmssd + eeg_rel_alpha,58,-0.10179332900029643,0.44705305883725316,0.9996211129612367
+PPI_Score,2,eda_scl + eda_scr_per_min,81,-0.12784343248327265,0.2553787064993026,0.9996211129612367
+PPI_Score,2,eda_scl + bvp_amplitude,66,0.021699420857059074,0.8626993779849806,0.9996211129612367
+PPI_Score,2,eda_scl + eeg_rel_alpha,69,-0.006032759639801984,0.9607624538822461,0.9996211129612367
+PPI_Score,2,eda_scr_per_min + bvp_amplitude,66,0.007859292728327864,0.9500609833786199,0.9996211129612367
+PPI_Score,2,eda_scr_per_min + eeg_rel_alpha,69,-0.03123838350984965,0.7988720400220023,0.9996211129612367
+PPI_Score,2,bvp_amplitude + eeg_rel_alpha,58,0.06941323436526162,0.6046306738113593,0.9996211129612367
+PPI_Score,3,hr_mean + hrv_rmssd + eda_scl,66,-0.1131176774827189,0.3658251911042147,0.9996211129612367
+PPI_Score,3,hr_mean + hrv_rmssd + eda_scr_per_min,66,-0.137559214209277,0.27070958458144584,0.9996211129612367
+PPI_Score,3,hr_mean + hrv_rmssd + bvp_amplitude,66,-0.0003022804895510717,0.9980780443517693,0.9996211129612367
+PPI_Score,3,hr_mean + hrv_rmssd + eeg_rel_alpha,58,-0.032603185838228944,0.8080380325544443,0.9996211129612367
+PPI_Score,3,hr_mean + eda_scl + eda_scr_per_min,66,0.007988841509564039,0.9492388891869591,0.9996211129612367
+PPI_Score,3,hr_mean + eda_scl + bvp_amplitude,66,0.10409244572326548,0.4055464870594635,0.9996211129612367
+PPI_Score,3,hr_mean + eda_scl + eeg_rel_alpha,58,-0.029224947618432008,0.8276067975480611,0.9996211129612367
+PPI_Score,3,hr_mean + eda_scr_per_min + bvp_amplitude,66,0.06993475040399438,0.5768573455503349,0.9996211129612367
+PPI_Score,3,hr_mean + eda_scr_per_min + eeg_rel_alpha,58,-0.004780525782731517,0.9715893147475388,0.9996211129612367
+PPI_Score,3,hr_mean + bvp_amplitude + eeg_rel_alpha,58,0.09439944912300502,0.48090292639641347,0.9996211129612367
+PPI_Score,3,hrv_rmssd + eda_scl + eda_scr_per_min,66,-0.09970937862477496,0.42571038263343475,0.9996211129612367
+PPI_Score,3,hrv_rmssd + eda_scl + bvp_amplitude,66,-0.062399329628756946,0.6186713765959219,0.9996211129612367
+PPI_Score,3,hrv_rmssd + eda_scl + eeg_rel_alpha,58,-0.15173388834389834,0.2555325438322596,0.9996211129612367
+PPI_Score,3,hrv_rmssd + eda_scr_per_min + bvp_amplitude,66,-0.07541898214299239,0.5472685962216044,0.9996211129612367
+PPI_Score,3,hrv_rmssd + eda_scr_per_min + eeg_rel_alpha,58,-0.12174405660022931,0.36261986495042525,0.9996211129612367
+PPI_Score,3,hrv_rmssd + bvp_amplitude + eeg_rel_alpha,58,-0.06813842748986655,0.6112978490484026,0.9996211129612367
+PPI_Score,3,eda_scl + eda_scr_per_min + bvp_amplitude,66,0.009694567129173657,0.9384198910290219,0.9996211129612367
+PPI_Score,3,eda_scl + eda_scr_per_min + eeg_rel_alpha,69,-0.07037591167306502,0.5655485158860077,0.9996211129612367
+PPI_Score,3,eda_scl + bvp_amplitude + eeg_rel_alpha,58,-0.004525564407652502,0.9731039770384152,0.9996211129612367
+PPI_Score,3,eda_scr_per_min + bvp_amplitude + eeg_rel_alpha,58,0.021129923959673304,0.8749018872164462,0.9996211129612367
+PPI_Score,4,hr_mean + hrv_rmssd + eda_scl + eda_scr_per_min,66,-0.08181005535064362,0.5137400317250482,0.9996211129612367
+PPI_Score,4,hr_mean + hrv_rmssd + eda_scl + bvp_amplitude,66,-0.04717734783350656,0.7068000765183179,0.9996211129612367
+PPI_Score,4,hr_mean + hrv_rmssd + eda_scl + eeg_rel_alpha,58,-0.09449505963865966,0.4804567229823899,0.9996211129612367
+PPI_Score,4,hr_mean + hrv_rmssd + eda_scr_per_min + bvp_amplitude,66,-0.06686876258140494,0.5937134556059369,0.9996211129612367
+PPI_Score,4,hr_mean + hrv_rmssd + eda_scr_per_min + eeg_rel_alpha,58,-0.10297252536003687,0.441779332179504,0.9996211129612367
+PPI_Score,4,hr_mean + hrv_rmssd + bvp_amplitude + eeg_rel_alpha,58,6.374034376975356e-05,0.9996211129612367,0.9996211129612367
+PPI_Score,4,hr_mean + eda_scl + eda_scr_per_min + bvp_amplitude,66,0.06805629307606986,0.58715858503788,0.9996211129612367
+PPI_Score,4,hr_mean + eda_scl + eda_scr_per_min + eeg_rel_alpha,58,-0.007967542971219193,0.9526661639903933,0.9996211129612367
+PPI_Score,4,hr_mean + eda_scl + bvp_amplitude + eeg_rel_alpha,58,0.03709688007399657,0.7821898351621038,0.9996211129612367
+PPI_Score,4,hr_mean + eda_scr_per_min + bvp_amplitude + eeg_rel_alpha,58,0.015488903536050114,0.908128867205991,0.9996211129612367
+PPI_Score,4,hrv_rmssd + eda_scl + eda_scr_per_min + bvp_amplitude,66,-0.0287814208979699,0.8185570104959089,0.9996211129612367
+PPI_Score,4,hrv_rmssd + eda_scl + eda_scr_per_min + eeg_rel_alpha,58,-0.09439944912300502,0.48090292639641347,0.9996211129612367
+PPI_Score,4,hrv_rmssd + eda_scl + bvp_amplitude + eeg_rel_alpha,58,-0.08477465721377223,0.5269226019576058,0.9996211129612367
+PPI_Score,4,hrv_rmssd + eda_scr_per_min + bvp_amplitude + eeg_rel_alpha,58,-0.10941030008078198,0.41360625915116933,0.9996211129612367
+PPI_Score,4,eda_scl + eda_scr_per_min + bvp_amplitude + eeg_rel_alpha,58,-0.04114439190337592,0.7591059284607883,0.9996211129612367
+PPI_Score,5,hr_mean + hrv_rmssd + eda_scl + eda_scr_per_min + bvp_amplitude,66,-0.0289541526062848,0.8174867696372805,0.9996211129612367
+PPI_Score,5,hr_mean + hrv_rmssd + eda_scl + eda_scr_per_min + eeg_rel_alpha,58,-0.0828943170725645,0.5361616246330082,0.9996211129612367
+PPI_Score,5,hr_mean + hrv_rmssd + eda_scl + bvp_amplitude + eeg_rel_alpha,58,-0.05663329543942603,0.6728377962158205,0.9996211129612367
+PPI_Score,5,hr_mean + hrv_rmssd + eda_scr_per_min + bvp_amplitude + eeg_rel_alpha,58,-0.06960445539657088,0.6036333412518553,0.9996211129612367
+PPI_Score,5,hr_mean + eda_scl + eda_scr_per_min + bvp_amplitude + eeg_rel_alpha,58,0.004270603032573488,0.9746187337090864,0.9996211129612367
+PPI_Score,5,hrv_rmssd + eda_scl + eda_scr_per_min + bvp_amplitude + eeg_rel_alpha,58,-0.08518896944827563,0.5248975694442202,0.9996211129612367
+PPI_Score,6,hr_mean + hrv_rmssd + eda_scl + eda_scr_per_min + bvp_amplitude + eeg_rel_alpha,58,-0.06756476439593877,0.614308379239986,0.9996211129612367

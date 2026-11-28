@@ -3,6 +3,7 @@
 # Exact reproducible environment (incl. a known neurokit2/pandas pin conflict): requirements-lock.txt.
 dash==4.4.1
 ipython==9.13.0
+kaleido==1.5.2
 matplotlib==3.10.9
 mne==1.13.2
 neurokit2==0.2.13

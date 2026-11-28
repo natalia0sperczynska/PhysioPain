@@ -36,6 +36,7 @@ from signals.signal_preprocessing import bvp_filter_and_peaks, eda_filter
 from utilis.config_types import FeatureConfig
 from utilis.dataset_loader import load_watch_raw
 from utilis.definitions import FIGURES_DIR, NO_PAIN_FIRST_ORDER
+from utilis.figure_save import save_fig
 
 FIG_DIR = FIGURES_DIR  # old name, kept for existing imports
 RED, BLUE, GREEN, GREY = "#B11D09", "#0070C0", "#00B050", "#7F7F7F"
@@ -58,11 +59,8 @@ plt.rcParams.update(
 
 
 def save(fig: Figure, name: str, folder: Path = FIGURES_DIR) -> Path:
-    """Writes ``fig`` to ``folder/<name>.png`` (300 dpi) and returns the path."""
-    folder.mkdir(parents=True, exist_ok=True)
-    path = folder / f"{name}.png"
-    fig.savefig(path)
-    return path
+    """Writes ``fig`` to ``folder/<name>.png`` (300 dpi) and returns the path (see utilis.figure_save)."""
+    return save_fig(fig, name, folder=folder)[0]
 
 
 def _heatmap(ax: Axes, mat: pd.DataFrame, labels: Sequence[str] | None = None, fmt: str = "{:.2f}") -> AxesImage:

@@ -158,6 +158,35 @@ def test_save(tmp_path: Path) -> None:
     assert save(fig, "x", tmp_path) == tmp_path / "x.png" and (tmp_path / "x.png").stat().st_size > 0
 
 
+def test_save_fig(tmp_path: Path) -> None:
+    import plotly.graph_objects as go
+
+    from utilis.figure_save import save_fig
+
+    fig, _ = plt.subplots()
+    assert save_fig(fig, "sub/mpl", folder=tmp_path) == [tmp_path / "sub" / "mpl.png"]
+    paths = save_fig(go.Figure(go.Scatter(y=[1, 2])), "sub/plotly", formats=("html",), folder=tmp_path)
+    assert paths == [tmp_path / "sub" / "plotly.html"]
+    assert all(p.stat().st_size > 0 for p in [tmp_path / "sub" / "mpl.png", *paths])
+
+
+def test_white_background() -> None:
+    import plotly.graph_objects as go
+
+    from utilis.figure_save import GRID_COLOR, white_background
+
+    fig = go.Figure(go.Scatter(y=[1, 2]), layout=dict(template="seaborn", yaxis_gridcolor="red"))
+    colorway = fig.layout.template.layout.colorway
+    white_background(fig)
+    assert fig.layout.plot_bgcolor == fig.layout.paper_bgcolor == "white"
+    assert fig.layout.template.layout.xaxis.gridcolor == GRID_COLOR
+    assert fig.layout.yaxis.gridcolor == "red"  # explicit settings win
+    assert fig.layout.template.layout.colorway == colorway
+
+    dark = white_background(go.Figure(go.Scatter(y=[1, 2]), layout=dict(template="plotly_dark")))
+    assert dark.layout.template.layout.font.color == "#2a3f5f"  # dark text, readable on white
+
+
 # --------------------------------------------------------------------------- #
 # Figures that read raw recordings
 # --------------------------------------------------------------------------- #

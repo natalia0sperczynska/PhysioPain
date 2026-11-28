@@ -58,7 +58,8 @@ FEATURES_FILE: Path = RESULTS_DIR / "features.csv"  # step 3
 FEATURE_WINDOWS_FILE: Path = RESULTS_DIR / "feature_windows.csv"  # step 3
 COVARIATES_FILE: Path = RESULTS_DIR / "covariates.csv"  # step 4
 ANALYSIS_DIR: Path = RESULTS_DIR / "analysis"  # step 5
-FIGURES_DIR: Path = RESULTS_DIR / "figures"  # thesis figures
+FIGURES_DIR: Path = RESULTS_DIR / "figures"  # figures from the notebooks (utilis.figure_save.save_fig)
+TABLES_DIR: Path = RESULTS_DIR / "tables"  # LaTeX tables
 
 
 # ---------------------------------------------------------------------------
