@@ -14,7 +14,7 @@ and are fixed before the pain–physiology tests (rationale in `docs/`).
 | 2. Pain variables | McGill scoring (PRI, NWC, PPI) of the analysis sample | `survey/pain_variables.py`, `survey/survey_analysis.py` | `python -m survey.pain_variables` | `results/pain_variables.csv` |
 | 3. Features | preprocessing, 60-s windows, one value per participant and feature | `signals/` | `python -m signals.feature_extraction` | `results/features.csv`, `feature_windows.csv` |
 | 4. Covariates | potential confounders coded from the survey and the recordings | `survey/covariates.py` | `python -m survey.covariates` | `results/covariates.csv` |
-| 5. Statistics | confirmatory / exploratory / sensitivity tests, ordinal model, CCA, moderation | `analysis/` | `notebooks/Statistical_Analysis.ipynb` | `results/analysis/*.csv` |
+| 5. Statistics | confirmatory / exploratory / sensitivity tests, pain types, combinations of features, CCA, PERMANOVA | `analysis/` | `notebooks/Statistical_Analysis.ipynb` | `results/analysis/*.csv` |
 | Thesis figures | static PNG figures from the steps above | `thesis/figures.py` | `notebooks/Thesis_Figures.ipynb` | `results/figures/*.png` |
 
 Run the steps in this order from the project root. `python -m audit --help` lists the audit options
@@ -60,12 +60,13 @@ without a category folder.
 from utilis import load_survey, load_eeg_raw, load_eeg_raw_group, load_watch_raw, load_watch_raw_group
 
 survey = load_survey("en")
-eeg = load_eeg_raw("S012")                           # one participant
-headache = load_eeg_raw_group("headache")            # one category, with subject_id and pain_type
-eda = load_watch_raw("S012", signal="EDA")           # one E4 sensor at its native rate (fs in eda.attrs)
-sensors = load_watch_raw("S012")                     # dict: ACC, BVP, EDA, TEMP
+eeg = load_eeg_raw("S012")  # one participant
+headache = load_eeg_raw_group("headache")  # one category, with subject_id and pain_type
+eda = load_watch_raw("S012", signal="EDA")  # one E4 sensor at its native rate (fs in eda.attrs)
+sensors = load_watch_raw("S012")  # dict: ACC, BVP, EDA, TEMP
 
-from audit.exclusions import drop_excluded           # after `python -m audit`
+from audit.exclusions import drop_excluded  # after `python -m audit`
+
 eeg_kept = drop_excluded(load_eeg_raw_group("headache"), "eeg")
 ```
 
@@ -76,7 +77,7 @@ Project layout:
 | `utilis/` | constants, paths and enums (`definitions.py`), config types, dataset and config loaders |
 | `audit/`, `signals/`, `survey/`, `analysis/`, `thesis/` | the pipeline steps (see the table above) |
 | `config/` | `config_signals.yaml` (quality, checks, exclusions, features), `config_survey.yaml` (columns, scoring, covariates), `config_analysis.yaml` (hypotheses, families, bootstrap) |
-| `notebooks/` | `Audit_Results` (step 1), `Survey_Overview`, `Survey_Analysis` (survey, step 2), `Signal_Features`, `EDA_Signals` (step 3), `Covariates` (step 4), `Statistical_Analysis` (step 5), `Thesis_Figures` |
+| `notebooks/` | `Audit_Results` (step 1), `Survey_Overview`, `Survey_Analysis` (survey, step 2), `Signal_Features`, `EDA_Signals`, `EDA_Settling` (step 3), `Covariates` (step 4), `Statistical_Analysis` (step 5), `Thesis_Figures` |
 | `results/` | outputs of every step (also the reference snapshots of the golden-master tests) |
 | `docs/` | `METHODOLOGY.md` (audit), `SURVEY.md`, `FEATURES.md`, `COVARIATES.md`, `ANALYSIS.md`, Sphinx sources in `docs/sphinx/`, `pipeline_flowchart.drawio` |
 | `tests/` | unit, characterization and golden-master tests; `tests/golden/` holds table snapshots |

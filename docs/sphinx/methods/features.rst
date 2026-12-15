@@ -14,7 +14,8 @@ sensors and of the participant), the rest is cut into non-overlapping windows
 
    w_m = [\,t_0 + m L,\ t_0 + (m+1) L\,), \qquad L = 60\ \text{s}, \quad m = 0, 1, \dots
 
-and an incomplete last window is dropped.
+and an incomplete last window is dropped. Whether 120 s is long enough for the skin conductance level is
+checked in ``notebooks/EDA_Settling.ipynb`` (see :doc:`statistics`, *Sensitivity analyses*).
 
 Bad seconds and usable windows
 ------------------------------

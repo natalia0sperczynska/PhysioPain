@@ -1,6 +1,7 @@
 Bibliography
 ============
 
+* Anderson, M. J. (2001). A new method for non-parametric multivariate analysis of variance. *Austral Ecology*, 26(1), 32–46.
 * Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate. *J. R. Stat. Soc. B*, 57(1), 289–300.
 * Boucsein, W. et al. (2012). Publication recommendations for electrodermal measurements. *Psychophysiology*, 49(8), 1017–1034.
 * Cliff, N. (1993). Dominance statistics: ordinal analyses to answer ordinal questions. *Psychological Bulletin*, 114(3), 494–509.
@@ -12,7 +13,6 @@ Bibliography
 * Korhonen, I., & Yli-Hankala, A. (2009). Photoplethysmography and nociception. *Acta Anaesthesiologica Scandinavica*, 53(8), 975–985.
 * Liang, Y. et al. (2018). An optimal filter for short photoplethysmogram signals. *Scientific Data*, 5, 180076.
 * Makowski, D. et al. (2021). NeuroKit2: a Python toolbox for neurophysiological signal processing. *Behavior Research Methods*, 53, 1689–1696.
-* McCullagh, P. (1980). Regression models for ordinal data. *J. R. Stat. Soc. B*, 42(2), 109–142.
 * Melzack, R. (1975). The McGill Pain Questionnaire: major properties and scoring methods. *Pain*, 1(3), 277–299.
 * Munoz, M. L. et al. (2015). Validity of (ultra-)short recordings for heart rate variability measurements. *PLoS One*, 10(9), e0138921.
 * Pedregosa, F. et al. (2011). Scikit-learn: machine learning in Python. *JMLR*, 12, 2825–2830.

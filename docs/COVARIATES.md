@@ -74,15 +74,15 @@ profession, family situation (no direct path to the recorded signals). No questi
 |---|---|---|
 | `primary` | stress, female, sleep_before_h, smoked_before, session_hour | adjusted analysis of every feature |
 | `watch_only` | acc_motion_pct | added to `primary` for E4 features (HR, HRV, pulse amplitude, EDA, temperature) |
-| `secondary` | water_before, exercise, medication, negative_mood, sleep_problems, smoker | sensitivity analyses, one covariate added at a time |
+| `secondary` | water_before, exercise, medication, negative_mood, sleep_problems, smoker | described only; `water_before` is added to the EDA features in a sensitivity analysis |
 | `descriptive` | age, alcohol_before, worked_during_test | sample description only |
 
 The primary set is limited to five (six for E4 features) because of sample size: with 66–81 participants per
-modality this gives about 11–16 participants per adjusted variable. Movement is not used for EEG features
+modality this gives about 11–15 participants per adjusted variable. Movement is not used for EEG features
 because the accelerometer is on the wrist, not on the headset.
 
 **Sex and menstrual pain.** The menstrual pain group consists of women only, so sex and this pain type overlap.
-For comparisons that include the menstrual group, a women-only sensitivity analysis is reported (plan, step 7).
+The confirmatory tests are therefore repeated in women only as a sensitivity analysis (step 5).
 
 ## 5. Data-quality rules for changing the sets
 
@@ -99,7 +99,7 @@ Partial Spearman correlation: all variables are rank-transformed; the ranks of t
 variable are each regressed (least squares with intercept) on the ranks of the covariates; the residuals are
 correlated (Pearson). p-value from the t distribution with n − 2 − k degrees of freedom (k covariates).
 Complete cases only. The implementation was checked against `pingouin.partial_corr(method="spearman")` (identical
-ρ and p). Ordinal pain models with covariates (proportional-odds regression) are described with step 5.
+ρ and p).
 
 ## 7. Outputs
 

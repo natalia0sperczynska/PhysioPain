@@ -57,7 +57,7 @@ Sets
      - adjustment of E4 features
    * - ``secondary``
      - water_before, exercise, medication, negative_mood, sleep_problems, smoker
-     - sensitivity analyses
+     - described only; ``water_before`` added to the EDA features in a sensitivity analysis
    * - ``descriptive``
      - age, alcohol_before, worked_during_test
      - sample description only

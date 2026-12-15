@@ -6,7 +6,7 @@ questionnaire (McGill Pain Questionnaire) related to their physiological signals
 (NeuroSky, 1 Hz) and the Empatica E4 wristband (pulse wave, skin conductance, skin temperature,
 accelerometer)?
 
-* :doc:`pipeline` — the seven steps, which code and which file belongs to each.
+* :doc:`pipeline` — the five steps, which code and which file belongs to each.
 * :doc:`methods/index` — every formula and decision, step by step, with links to the functions.
 * :doc:`api/index` — every module and function, generated from the code.
 * :doc:`guides/methodology` and the other guides — the Markdown documents of ``docs/``.

@@ -1,7 +1,7 @@
 Pipeline
 ========
 
-The analysis runs in seven steps. Each step reads the files written by the previous ones, so every
+The analysis runs in five steps. Each step reads the files written by the previous ones, so every
 intermediate result can be inspected and the steps can be re-run separately.
 
 .. list-table::
@@ -26,7 +26,7 @@ intermediate result can be inspected and the steps can be re-run separately.
    * - 3
      - signal cleaning and feature extraction
      - :mod:`signals.signal_preprocessing`, :mod:`signals.windows`, :mod:`signals.feature_extraction`
-     - ``Signal_Features.ipynb``
+     - ``Signal_Features.ipynb``, ``EDA_Signals.ipynb``, ``EDA_Settling.ipynb``
      - ``results/features.csv``, ``feature_windows.csv``
    * - 4
      - covariates (potential confounders)
@@ -38,16 +38,6 @@ intermediate result can be inspected and the steps can be re-run separately.
      - :mod:`analysis.association`, :mod:`analysis.models`, :mod:`analysis.plots`
      - ``Statistical_Analysis.ipynb``
      - ``results/analysis/*.csv``
-   * - 6
-     - predictive models
-     - —
-     - —
-     - —
-   * - 7
-     - robustness of the results
-     - —
-     - —
-     - —
 
 Data flow
 ---------
@@ -61,6 +51,9 @@ Data flow
                                          └──► covariates.csv      (step 4)
                                                     │
                      pain_variables + features + covariates ──► results/analysis (step 5)
+
+Static figures of the thesis are made by :mod:`thesis.figures` (``Thesis_Figures.ipynb``) from the
+outputs above.
 
 Principles
 ----------

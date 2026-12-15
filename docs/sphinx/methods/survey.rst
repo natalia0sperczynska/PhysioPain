@@ -86,6 +86,9 @@ Derived variables
    * - ``pain_now``
      - 1 if ``PPI_Score`` :math:`\ge 1`
      - sensitivity analysis
-   * - ``type_*``
-     - 1 for the participant's category
-     - pain types (exploratory)
+   * - ``pain_type``
+     - category of the dataset folder
+     - pain types, Kruskal–Wallis (exploratory)
+   * - ``NWC``
+     - number of word groups chosen
+     - canonical correlation only

@@ -16,13 +16,16 @@ Functions::
                       test that repeats the sign choice (p_perm per combination, p_max for the best of all)
     moderation        does the feature-intensity association differ between pain types? (rank OLS with
                       feature x type interaction, F-test), pain groups only
+    permanova         does the whole feature profile differ between groups? (distance-based, Anderson 2001;
+                      pseudo-F with a permutation p-value; no signs or weights needed)
+    permanova_table   PERMANOVA for several feature sets x groupings
 """
 
 from __future__ import annotations
 
 import warnings
-from itertools import combinations
 from collections.abc import Sequence
+from itertools import combinations
 from typing import Any
 
 import numpy as np
@@ -30,6 +33,7 @@ import pandas as pd
 import statsmodels.api as sm
 import statsmodels.formula.api as smf
 from scipy import stats
+from scipy.spatial.distance import pdist, squareform
 from scipy.stats import rankdata
 from sklearn.cross_decomposition import CCA
 from statsmodels.miscmodels.ordinal_model import OrderedModel
@@ -145,6 +149,7 @@ def cca_permutation(
         "p_perm": (1 + (null >= r).sum()) / (1 + n_perm),
         "null_mean": null.mean(),
         "null_95": np.percentile(null, 95),
+        "null": null,  # all permutation values (for plot_null_distributions)
         "loadings": loadings,
     }
 
@@ -200,8 +205,9 @@ def composite_index(df: pd.DataFrame, directions: dict[str, int]) -> pd.Series:
 # --------------------------------------------------------------------------- #
 # Every combination of features vs a pain variable
 # --------------------------------------------------------------------------- #
-def feature_combinations(df: pd.DataFrame, directions: dict[str, int], pain_var: str,
-                         min_group_n: int = 5) -> pd.DataFrame:
+def feature_combinations(
+    df: pd.DataFrame, directions: dict[str, int], pain_var: str, min_group_n: int = 5
+) -> pd.DataFrame:
     """Effect of EVERY combination (subset) of the features, against one pain variable.
 
     For a subset S the combination is c = mean over f in S of s_f z_f, where z is the z-score of the
@@ -244,19 +250,28 @@ def _effect(c: np.ndarray, y: np.ndarray, binary: bool) -> float:
     return float(np.corrcoef(r, ry)[0, 1])
 
 
-def feature_combinations_data_signs(df: pd.DataFrame, features: Sequence[str], pain_var: str,
-                                    n_perm: int, seed: int = 0, min_group_n: int = 5) -> pd.DataFrame:
+def feature_combinations_data_signs(
+    df: pd.DataFrame,
+    features: Sequence[str],
+    pain_var: str,
+    n_perm: int,
+    seed: int = 0,
+    min_group_n: int = 5,
+    return_null: bool = False,
+) -> pd.DataFrame | tuple[pd.DataFrame, np.ndarray]:
     """Every combination of features with the SIGN of each feature taken from the data.
 
     Each feature gets the sign of its own effect on the pain variable (+1 if higher with pain, -1 if
     lower), so no feature cancels another and every combination accumulates the effects. Because the
     signs are chosen after looking at the data, the effect is biased upwards even for pure noise. The
     p-values therefore come from a permutation test that repeats the WHOLE procedure (the pain variable
-    is shuffled, the signs are chosen again from the shuffled data, all combinations recomputed):
+    is shuffled, the signs are chosen again from the shuffled data, all combinations recomputed)::
 
         p_perm  share of shuffles in which this combination reaches at least the observed effect
         p_max   share of shuffles in which the BEST of all combinations reaches it (family-wise:
                 corrects for picking the best of the 2^K - 1 combinations)
+
+    return_null=True also returns the best effect of every permutation (array of n_perm values).
     """
     feats = list(features)
     d = df[[*feats, pain_var]].dropna(subset=[pain_var])
@@ -265,15 +280,23 @@ def feature_combinations_data_signs(df: pd.DataFrame, features: Sequence[str], p
     z = d[feats].apply(lambda s: (s - s.mean()) / s.std()).to_numpy(float)
     subsets = [s for k in range(1, len(feats) + 1) for s in combinations(range(len(feats)), k)]
     valid = [np.isfinite(z[:, list(s)]).all(axis=1) for s in subsets]
-    usable = [v.sum() >= 10 and (not binary or min((y[v] == 1).sum(), (y[v] == 0).sum()) >= min_group_n)
-              for v in valid]
+    usable = [v.sum() >= 10 and (not binary or min((y[v] == 1).sum(), (y[v] == 0).sum()) >= min_group_n) for v in valid]
 
     def run(yy: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        signs = np.array([np.sign(_effect(z[ok, f], yy[ok], binary)) or 1.0
-                          for f in range(len(feats)) for ok in [np.isfinite(z[:, f])]])
+        signs = np.array(
+            [
+                np.sign(_effect(z[ok, f], yy[ok], binary)) or 1.0
+                for f in range(len(feats))
+                for ok in [np.isfinite(z[:, f])]
+            ]
+        )
         zs = z * signs
-        eff = np.array([_effect(zs[v][:, list(s)].mean(axis=1), yy[v], binary) if u else np.nan
-                        for s, v, u in zip(subsets, valid, usable)])
+        eff = np.array(
+            [
+                _effect(zs[v][:, list(s)].mean(axis=1), yy[v], binary) if u else np.nan
+                for s, v, u in zip(subsets, valid, usable)
+            ]
+        )
         return eff, signs
 
     observed, signs = run(y)
@@ -281,14 +304,85 @@ def feature_combinations_data_signs(df: pd.DataFrame, features: Sequence[str], p
     null = np.array([run(rng.permutation(y))[0] for _ in range(n_perm)])  # (n_perm, subsets)
     best = np.nanmax(null, axis=1)
     sign_txt = {f: "+" if s > 0 else "−" for f, s in zip(feats, signs)}
-    return pd.DataFrame({
-        "pain_variable": pain_var,
-        "k": [len(s) for s in subsets],
-        "features": [" + ".join(feats[i] for i in s) for s in subsets],
-        "signs": [" ".join(sign_txt[feats[i]] for i in s) for s in subsets],
-        "n": [int(v.sum()) for v in valid],
-        "effect": observed,
-        "null_95": np.nanpercentile(null, 95, axis=0),
-        "p_perm": (1 + (null >= observed).sum(axis=0)) / (1 + n_perm),
-        "p_max": (1 + (best[:, None] >= observed).sum(axis=0)) / (1 + n_perm),
-    })
+    out = pd.DataFrame(
+        {
+            "pain_variable": pain_var,
+            "k": [len(s) for s in subsets],
+            "features": [" + ".join(feats[i] for i in s) for s in subsets],
+            "signs": [" ".join(sign_txt[feats[i]] for i in s) for s in subsets],
+            "n": [int(v.sum()) for v in valid],
+            "effect": observed,
+            "null_95": np.nanpercentile(null, 95, axis=0),
+            "p_perm": (1 + (null >= observed).sum(axis=0)) / (1 + n_perm),
+            "p_max": (1 + (best[:, None] >= observed).sum(axis=0)) / (1 + n_perm),
+        }
+    )
+    if return_null:  # best combination in every permutation (for plot_null_distributions)
+        return out, best
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# PERMANOVA (whole feature profile vs groups)
+# --------------------------------------------------------------------------- #
+def _pseudo_f(d2: np.ndarray, groups: np.ndarray, labels: np.ndarray) -> float:
+    """Pseudo-F of Anderson (2001) from a matrix of squared distances."""
+    n, a = len(groups), len(labels)
+    sst = d2[np.triu_indices(n, 1)].sum() / n
+    ssw = 0.0
+    for lab in labels:
+        idx = np.flatnonzero(groups == lab)
+        ssw += d2[np.ix_(idx, idx)][np.triu_indices(len(idx), 1)].sum() / len(idx)
+    return ((sst - ssw) / (a - 1)) / (ssw / (n - a))
+
+
+def permanova(
+    df: pd.DataFrame, features: Sequence[str], group: str, n_perm: int = 2000, seed: int = 0, min_group_n: int = 5
+) -> dict[str, Any]:
+    r"""Does the whole profile of ``features`` differ between the groups of ``group``?
+
+    Participants with all features are kept, groups smaller than ``min_group_n`` dropped. Every feature is
+    rank-transformed and standardised (so that skewed features and units do not dominate), the Euclidean
+    distance between every two participants is computed, and the pseudo-F compares the distances within
+    groups with the distances between groups:
+
+    .. math:: F = \frac{(SS_T - SS_W)/(a-1)}{SS_W/(n-a)}, \qquad
+              SS_T = \frac{1}{n}\sum_{i<j} d_{ij}^2, \quad SS_W = \sum_g \frac{1}{n_g}\sum_{i<j \in g} d_{ij}^2
+
+    p = share of label permutations with a pseudo-F at least as large (Anderson, 2001). No signs or
+    weights are chosen, so nothing is fitted to the pain data.
+    """
+    d = df[[*features, group]].dropna()
+    d = d[d[group].map(d[group].value_counts()) >= min_group_n]
+    g = d[group].to_numpy()
+    labels = np.unique(g)
+    out: dict[str, Any] = {"grouping": group, "n": len(d), "groups": len(labels)}
+    if len(labels) < 2:
+        return out
+    r = rankdata(d[list(features)].to_numpy(float), axis=0)
+    x = (r - r.mean(axis=0)) / r.std(axis=0, ddof=1)
+    d2 = squareform(pdist(x)) ** 2
+    f0 = _pseudo_f(d2, g, labels)
+    rng = np.random.default_rng(seed)
+    null = np.array([_pseudo_f(d2, rng.permutation(g), labels) for _ in range(n_perm)])
+    out.update(
+        pseudo_F=f0, F_null_95=float(np.percentile(null, 95)), p=(1 + (null >= f0).sum()) / (1 + n_perm), null=null
+    )  # all permutation values (for plot_null_distributions)
+    return out
+
+
+def permanova_table(
+    df: pd.DataFrame,
+    feature_sets: dict[str, Sequence[str]],
+    groupings: Sequence[str] = ("pain_group", "pain_type"),
+    n_perm: int = 2000,
+    seed: int = 0,
+    min_group_n: int = 5,
+) -> pd.DataFrame:
+    """PERMANOVA for every feature set x grouping; column ``features`` = name of the set."""
+    rows = []
+    for name, feats in feature_sets.items():
+        for grp in groupings:
+            res = permanova(df, list(feats), grp, n_perm, seed, min_group_n)
+            rows.append({"features": name, **{k: v for k, v in res.items() if k != "null"}})
+    return pd.DataFrame(rows)

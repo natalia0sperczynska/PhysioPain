@@ -188,12 +188,12 @@ the time of the survey. They differ for participants in a pain group who rated t
 | primary intensity | `PPI_Score` | pain at the time of the recording |
 | secondary intensity | `PPI_Composite` | more reliable (5 items), fewer ties |
 | pain quality | `PRI_Total` | McGill descriptors; `NWC` nearly redundant |
-| category | `type_*` | each category against the others; exploratory (n ≈ 10–31) |
+| category | `pain_type` | the four categories compared with Kruskal–Wallis; exploratory (n ≈ 8–31) |
 | sensitivity | `pain_now` | binary analysis repeated with pain = current pain |
 
 Correlations with physiological features are Spearman correlations (ordinal, tied and skewed variables,
-small groups), with the false discovery rate controlled across features. The five single items,
-`PPI_Product` and the PRI sub-scales are kept for exploratory and item-by-item analyses.
+small groups), with the false discovery rate controlled across features. `NWC` is used only in the canonical
+correlation (step 5). The five single items, `PPI_Product` and the PRI sub-scales are descriptive.
 
 ## 6. Tables and figures in `Survey_Analysis.ipynb`
 

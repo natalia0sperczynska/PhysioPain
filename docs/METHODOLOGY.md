@@ -284,8 +284,7 @@ of that folder including these two, so the authors classified abdominal pain as 
 Both participants report clear pain (PPI 3 and 2; 15 and 14 McGill word groups) and have
 almost complete recordings (0.6 % and 1.5 % missing EEG seconds, little movement). They are
 therefore kept and labelled *Menstrual pain*. Analyses that do not use the pain type (pain vs
-no pain, pain intensity) are unaffected by this label; every analysis that compares pain types
-is repeated without these two participants as a sensitivity analysis.
+no pain, pain intensity) are unaffected by this label.
 
 ## 9. Final sample
 
@@ -330,7 +329,8 @@ limitation of the dataset.
 - The pain category relies on the folder structure published with the dataset; conflicts with
   the survey are reported but resolved manually.
 - Group sizes in the files differ from those in the dataset publication (section 9).
-- The menstrual-pain group is small (10–11 participants), so pain-type comparisons have low power.
+- The menstrual-pain group is small (8–11 participants, depending on the feature), so pain-type comparisons
+  have low power.
 
 ## 11. Reproducibility
 

@@ -2,8 +2,8 @@ Step 5 — Statistical analysis
 =============================
 
 Code: :mod:`analysis.association` (tests), :mod:`analysis.models` (models), :mod:`analysis.plots`.
-Settings: ``config/config_analysis.yaml``. Libraries: pingouin, scikit-posthocs, statsmodels,
-scikit-learn (see :doc:`../guides/analysis`).
+Settings: ``config/config_analysis.yaml``. Libraries: pingouin, scikit-posthocs, SciPy,
+scikit-learn (see :doc:`../guides/analysis`). Notebook: ``notebooks/Statistical_Analysis.ipynb``.
 
 Families of tests
 -----------------
@@ -23,6 +23,16 @@ Families of tests
    * - sensitivity
      - the confirmatory family with current pain, in women only, with ``water_before`` for EDA
      - 6 + 12 + 4
+   * - pain types
+     - 17 tested features × the four pain categories (Kruskal–Wallis)
+     - 17
+   * - combinations
+     - the :math:`2^6 - 1 = 63` subsets of the confirmatory features × ``pain_group``, ``PPI_Score``
+     - 63 + 63
+
+The exploratory family covers every feature except ``acc_motion_pct`` (a covariate) and
+``eeg_theta_beta`` (computed, but redundant with relative theta and beta, :math:`\rho = -0.92`):
+:math:`17 \times 4 - 12 = 56` tests.
 
 Every pair is tested **unadjusted** and **adjusted** for the covariates
 (:func:`analysis.association.test_pair`).
@@ -142,26 +152,25 @@ dilute the 12 confirmatory ones.
 
 .. _f-kw:
 
-Kruskal–Wallis test and effect size
------------------------------------
+Kruskal–Wallis test
+-------------------
 
 Comparison of the four pain types (:func:`analysis.association.compare_pain_types`,
 ``pingouin.kruskal``). With :math:`N` participants in :math:`k` groups, rank sums :math:`R_g`:
 
 .. math::
 
-   H = \frac{12}{N(N+1)}\sum_{g=1}^{k}\frac{R_g^2}{n_g} - 3(N+1) \quad (\text{divided by the tie correction}),
-   \qquad
-   \eta^2_H = \frac{H - k + 1}{N - k}
+   H = \frac{12}{N(N+1)}\sum_{g=1}^{k}\frac{R_g^2}{n_g} - 3(N+1) \quad (\text{divided by the tie correction})
 
-:math:`H \sim \chi^2_{k-1}` under no difference. :math:`\eta^2_H` = share of the rank variance explained
-by the pain type (0.01 small, 0.06 medium, 0.14 large); negative values (no effect) are reported as 0.
+:math:`H \sim \chi^2_{k-1}` under no difference. Groups with fewer than 5 participants are left out. The
+q-values are computed across the 17 tested features. The comparisons are exploratory, because the menstrual
+group has only 8–11 participants, depending on the feature.
 
 Dunn's post-hoc test
 --------------------
 
-Which pairs of groups differ (:func:`analysis.association.dunn_test`,
-``scikit_posthocs.posthoc_dunn``):
+Which pairs of groups differ, for features with a Kruskal–Wallis :math:`p < 0.05`
+(:func:`analysis.association.dunn_test`, ``scikit_posthocs.posthoc_dunn``):
 
 .. math::
 
@@ -171,26 +180,23 @@ Which pairs of groups differ (:func:`analysis.association.dunn_test`,
 (:math:`t` = sizes of the groups of tied values). The 6 pairwise p-values are Holm-adjusted:
 the :math:`i`-th smallest is multiplied by :math:`m - i + 1`, with monotonicity enforced.
 
-Ordinal regression
-------------------
 
-Proportional-odds (cumulative logit) model (:func:`analysis.models.ordinal_model`, statsmodels
-``OrderedModel``). For pain levels :math:`j`:
+Combinations of the confirmatory features
+-----------------------------------------
 
-.. math::
-
-   \log\frac{P(Y \le j)}{P(Y > j)} = \theta_j - \big(\beta\, x + \gamma^\top c\big)
-
-with the feature :math:`x` and the covariates :math:`c` standardised (mean 0, SD 1). The result is
+:func:`analysis.models.feature_combinations`. Every feature is standardised and multiplied by its
+expected direction with pain (:math:`s_f = \pm 1`, ``confirmatory.hypotheses`` in the config), and the
+combination of a subset :math:`S` is the mean
 
 .. math::
 
-   \text{OR} = e^{\beta}, \qquad \text{CI} = e^{\beta \pm 1.96\,\text{SE}(\beta)}
+   c_i(S) = \frac{1}{|S|}\sum_{f \in S} s_f\,\frac{x_{if} - \bar x_f}{\mathrm{SD}_f}
 
-the factor by which the odds of a **higher** pain level change per 1 SD of the feature. Levels with
-fewer than 5 participants are merged with a neighbour. **Proportional-odds check**: separate logistic
-models for :math:`Y \ge 1, Y \ge 2, \dots`; similar odds ratios support the assumption that :math:`\beta`
-is the same at every cut-point.
+so that features expected to change in opposite directions add up instead of cancelling out. All
+:math:`2^6 - 1 = 63` subsets are tested against ``pain_group`` (Cliff's :math:`\delta`, Mann–Whitney U)
+and ``PPI_Score`` (Spearman :math:`\rho`); a positive effect means a change in the expected direction.
+The FDR is controlled across the 63 subsets. A participant needs every feature of the subset; the subset
+of all six features is complete for 58 participants.
 
 Canonical correlation (CCA)
 ---------------------------
@@ -202,26 +208,47 @@ block :math:`Y` = ranks of ``PPI_Score``, ``PPI_Composite``, ``PRI_Total``, ``NW
 
    r_1 = \max_{a, b}\ \operatorname{corr}(Xa,\ Yb)
 
-(scikit-learn ``CCA``). **Permutation test**: the rows of :math:`Y` are shuffled between participants
+(scikit-learn ``CCA``). CCA fits its weights to the data, so :math:`r_1` is high even without any
+association. **Permutation test**: the rows of :math:`Y` are shuffled between participants
 :math:`B = 2000` times, which destroys any real association, and :math:`r_1` is recomputed:
 
 .. math::
 
    p = \frac{1 + \#\{b : r_1^{(b)} \ge r_1\}}{1 + B}
 
-**Loadings** = :math:`\operatorname{corr}(X_j, Xa)` and :math:`\operatorname{corr}(Y_j, Yb)`: which
-variables carry the shared dimension.
+The 95th percentile of the shuffled values is the chance level. **Loadings** =
+:math:`\operatorname{corr}(X_j, Xa)` and :math:`\operatorname{corr}(Y_j, Yb)`: which variables carry the
+shared dimension.
 
-Moderation by pain type
------------------------
+PERMANOVA
+---------
 
-:func:`analysis.models.moderation`, pain groups only, ranks of the variables, OLS:
+:func:`analysis.models.permanova` (Anderson, 2001): does the whole feature profile differ between groups?
+Every feature is rank-transformed and standardised, :math:`d_{ij}` is the Euclidean distance between
+participants :math:`i` and :math:`j`, and with :math:`a` groups and :math:`n` participants
 
 .. math::
 
-   \text{full:}\ R(y) = \beta_0 + \beta_1 R(x) + \sum_t \gamma_t D_t + \sum_t \delta_t D_t R(x) + \varepsilon,
-   \qquad
-   \text{reduced: without } \delta_t
+   SS_T = \frac{1}{n}\sum_{i<j} d_{ij}^2, \qquad
+   SS_W = \sum_{g}\frac{1}{n_g}\sum_{i<j \in g} d_{ij}^2, \qquad
+   F = \frac{(SS_T - SS_W)/(a-1)}{SS_W/(n-a)}
 
-:math:`D_t` = pain-type dummies. :math:`F`-test of the reduced against the full model: does the slope
-of the feature differ between the pain types?
+The pseudo-:math:`F` has no known distribution, so its p-value comes from :math:`B = 2000` shuffles of
+the group labels, as for CCA. Feature sets: the five wristband features (:math:`n = 66`) and all six
+confirmatory features (:math:`n = 58`); groupings: ``pain_group`` and ``pain_type``
+(:func:`analysis.models.permanova_table`).
+
+Sensitivity analyses
+--------------------
+
+:func:`analysis.association.sensitivity` repeats the confirmatory family (``sensitivity`` in the config):
+
+* ``pain_now`` (current pain, ``PPI_Score`` :math:`\ge 1`) instead of ``pain_group``;
+* women only, with ``female`` removed from the covariates (the menstrual group consists of women only);
+* ``water_before`` added to the covariates of ``eda_scl`` and ``eda_scr_per_min`` (hydration can affect
+  skin conductance).
+
+The settling period of the skin conductance level is checked separately in
+``notebooks/EDA_Settling.ipynb``: the participants' level is computed with a 2-, 5- and 8-minute cut-off
+and the rankings are compared with Spearman :math:`\rho`. The tests use ranks, so an unchanged ranking
+means unchanged results.

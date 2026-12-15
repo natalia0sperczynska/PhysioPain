@@ -1,0 +1,9 @@
+method,variables,n,result,chance_95,p_or_q
+"Fixed signs, best of 63",hr_mean + bvp_amplitude,66,0.25,,1.0
+"Fixed signs, all six",all six,58,0.0,,1.0
+"Signs from the data, best of 63",hr_mean + eda_scl + eda_scr_per_min + bvp_amplitude + eeg_rel_alpha,58,0.37083333333333335,0.6247582205029014,0.6503496503496503
+CCA,6 features vs 4 pain scores,58,0.5284802035211732,0.5860583099339068,0.1934032983508246
+"PERMANOVA, wristband (5)",pain_group,66,0.5548305444178705,2.408089842818124,0.6691654172913544
+"PERMANOVA, wristband (5)",pain_type,66,0.7115925740403264,1.8258106247458208,0.7246376811594203
+"PERMANOVA, all six",pain_group,58,0.6202998680256981,2.272610884039171,0.6921539230384808
+"PERMANOVA, all six",pain_type,58,0.6638349246801829,1.7523758934499785,0.8040979510244878

@@ -14,6 +14,7 @@ is obtained. The data audit is described in `docs/METHODOLOGY.md`, the pain vari
 | `signals/signal_plots.py` | plots of raw signals, group signals and feature quality checks |
 | `notebooks/Signal_Features.ipynb` | step-by-step walkthrough for one participant (part A) and the whole sample (part B) |
 | `notebooks/EDA_Signals.ipynb` | exploratory plots of raw signals (single participant and group) |
+| `notebooks/EDA_Settling.ipynb` | check whether the 2-minute cut-off is long enough for skin conductance |
 | `config/config_signals.yaml` | parameters: section `features` (this step) and `quality` (shared thresholds) |
 | `results/features.csv` | output: one row per participant |
 | `results/feature_windows.csv` | output: one row per participant × modality × window |
@@ -48,7 +49,10 @@ Run: `python -m signals.feature_extraction` or part B of the notebook. Requires 
 
 **Why skip the first 2 minutes.** Skin temperature and EDA drift while the wristband adapts to the skin, the
 eSense values need several seconds to start, and participants settle after the start of the recording. The
-same start is used for all signals so that the features describe the same part of the session.
+same start is used for all signals so that the features describe the same part of the session. EDA guidelines
+recommend 5–10 minutes for the electrode contact to settle, so the skin conductance level may still drift after
+2 minutes. `EDA_Settling.ipynb` recomputes the level with a 5- and 8-minute cut-off: the ranking of the
+participants, which the rank-based tests use, hardly changes (Spearman ρ = 0.998 and 0.996).
 
 ## 4. Quality masks and usable windows
 
@@ -192,8 +196,9 @@ Used as a covariate and quality indicator, not as a pain feature.
 | Set | Features | Role in step 5 |
 |---|---|---|
 | confirmatory | `hr_mean`, `hrv_rmssd`, `eda_scl`, `eda_scr_per_min`, `bvp_amplitude`, `eeg_rel_alpha` | directional hypotheses fixed in the plan, FDR within this set |
-| exploratory | all other features | reported as exploratory, FDR within this set |
-| covariate | `acc_motion_pct` | adjustment / sensitivity |
+| exploratory | all other features except `eeg_theta_beta` | reported as exploratory, FDR within this set |
+| not tested | `eeg_theta_beta` | computed, but redundant with relative theta and beta (ρ = −0.92) |
+| covariate | `acc_motion_pct` | adjustment of the wristband features |
 | quality | `eeg_n_windows`, `bvp_n_windows`, `eda_n_windows`, `temp_n` | number of usable windows behind each value |
 
 The confirmatory set is defined in `CONFIRMATORY` (`signals/feature_extraction.py`).
@@ -205,7 +210,7 @@ modality excluded by the audit, or fewer than 3 usable windows.
 
 `results/feature_windows.csv`: `subject_id`, `modality` (eeg, bvp, eda), `start_s`, `end_s`, `usable`, the
 quality measure of the window (`valid_frac`, `coverage`, `bad_frac`) and the window features. Used for quality
-checks and for robustness analyses with other window settings (step 7).
+checks and for the figures of usable windows.
 
 Merge with the pain variables: `pain_variables.csv` and `features.csv` on `subject_id`.
 
@@ -243,9 +248,6 @@ Merge with the pain variables: `pain_variables.csv` and `features.csv` on `subje
 | `temp_range_c` | [25, 40] | valid skin temperature |
 | `temp_sigma_s` | 2.0 | temperature smoothing (Gaussian σ, s) |
 | `temp_max_jump_per_s` | 0.5 | max. temperature change per second |
-
-Robustness analyses (step 7) re-run `feature_table(fc=...)` with a modified copy of this configuration
-(e.g. `window_s` = 300, `trim_start_s` = 0) and compare the results.
 
 ## 10. Limitations
 
